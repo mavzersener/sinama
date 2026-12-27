@@ -32,7 +32,7 @@
       "olcutler": [
         {
           "kimlik": "K13.1",
-          "deger": 0.94,
+          "deger": 0.83,
           "yon": ">=",
           "esik": 0.8,
           "gecti": true,
@@ -107,7 +107,8 @@
         "kategori_dagilimi": {
           "gercek_etki": {
             "BELİRSİZ": 6,
-            "DESTEKLENDİ": 94
+            "DESTEKLENDİ": 83,
+            "KIRILGAN": 11
           },
           "genel_dusus": {
             "BELİRSİZ": 97,
@@ -137,9 +138,9 @@
         },
         "en_guclu_rakip": {
           "gercek_etki": {
-            "None": 94,
+            "None": 83,
             "R-ORTALAMAYA-DONUS": 2,
-            "R-YER-DEGISTIRME": 4
+            "R-YER-DEGISTIRME": 15
           },
           "genel_dusus": {
             "None": 1,

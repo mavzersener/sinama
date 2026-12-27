@@ -16,6 +16,7 @@ export default function KeyboardShortcuts() {
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
+      if (document.querySelector('.mz-editor[hidden]')) return;
       // Don't trigger shortcuts when typing in input fields
       const target = e.target as HTMLElement;
       if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT') {

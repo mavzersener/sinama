@@ -1,0 +1,22 @@
+import {test,expect} from '@playwright/test'
+
+test('Veri bankası → ders → akış → sunucu grafiği',async({request,page})=>{
+ const r=await request.post('/api/banka?ad=ornek.csv',{headers:{'X-Sinama':'banka'},data:'ds,y\n2023-06-02,33\n2024-06-21,52\n'})
+ expect(r.ok()).toBeTruthy()
+ const k=(await r.json()).id.slice(0,12)
+ await page.goto('/atolye/?ekran=banka&k='+k+'&n=0&a=2023-06&b=2024-06&s=1')
+ const f=page.frameLocator('iframe').first()
+ await expect(f.locator('.bk-sayilar')).toContainText('52')
+ await page.getByText('İlgili dersi aç').click()
+ await expect(f.locator('#ders-basligi')).toContainText('13.')
+ await page.getByText('Bu seviyede veri incele').click()
+ await expect(f.locator('.bk-sayilar')).toContainText('33')
+ await page.getByText('Akışa bağla').click()
+ await page.getByRole('button',{name:'Run',exact:true}).click()
+ await expect(page.getByTestId('dagilim-gorseli')).toBeVisible()
+ await expect(page.locator('.react-flow__node').first()).toBeInViewport()
+ await page.getByText('Araç testleri',{exact:true}).click()
+ await expect(page.locator('.mz-rapor article')).toHaveCount(85)
+ await page.getByText('Akış editörü',{exact:true}).click()
+ await expect(page.getByTestId('dagilim-gorseli')).toBeVisible()
+})

@@ -1,0 +1,39 @@
+.egitim{color:#eef5ff;padding:8px 0 40px;line-height:1.6}
+.egitim .etiket,.egitim small{color:#9bb1cf;font-size:.75rem}
+.egitim .etiket{letter-spacing:.14em;font-weight:700}
+.egitim .rozet{color:#99f6e4;background:#102e34;border-radius:20px;padding:4px 12px;font-size:.77rem}
+.egitim h1{font-size:clamp(1.65rem,4vw,2.5rem);font-weight:680;letter-spacing:-.04em;margin-top:16px}
+.egitim h2,.egitim button,.egitim .gorus summary{display:flex;gap:8px;align-items:center;font-weight:600}
+.egitim p{color:#bdcce1;font-size:.93rem;margin:8px 0 16px}
+.egitim h3{margin-top:16px;font-weight:650;font-size:1.18rem;line-height:1.35}
+.egitim .seviyeler{display:flex;gap:5px;margin:20px 0;padding:5px;background:#101a30;border-radius:13px}
+.egitim button,.egitim select,.egitim textarea{font-size:.86rem;border-radius:8px;padding:8px 12px;background:#1b2a44;color:#e2ecfe}
+.egitim button:hover,.egitim select:hover{background:#2b4162}
+.egitim button:disabled{opacity:.5}
+.egitim .seviyeler button{justify-content:center;flex:1;padding:12px 2px;background:transparent}
+.egitim button[aria-pressed=true]{background:#5eead4;color:#062e34}
+.egitim section{min-width:0;background:#101a2d;border:1px solid #26364e;border-radius:18px;padding:clamp(14px,3vw,24px)}
+.egitim svg,.egitim .amac,.egitim .secili{color:#77e6d6}
+.egitim .rakam{font-size:2.3rem;font-weight:650;letter-spacing:-.03em;margin-top:22px}
+.egitim .cubuk{display:grid;grid-template-columns:62px 1fr 32px;align-items:center;margin:12px 0;gap:10px;font-size:.9rem}
+.egitim .cubuk div{height:13px;border-radius:5px;background:#233048;print-color-adjust:exact}
+.egitim .uyari,.egitim .soru{margin:22px 0 14px;padding:12px 16px;border-left:3px solid #efc383;background:#1b2639;font-size:.88rem}
+.egitim .soru{border-color:#5eead4}
+.egitim summary{cursor:pointer}
+.egitim .gorus,.egitim .test{margin-top:20px;padding-top:16px;border-top:1px solid #31435c}
+.egitim .gorus summary{color:#9bded9;font-size:.88rem}
+.egitim textarea{display:block;width:100%;min-height:90px;margin:10px 0}
+.egitim table{margin:24px 0;width:100%;font-size:.85rem;text-align:right}
+.egitim caption,.egitim td:first-child,.egitim th:first-child{text-align:left}
+.egitim caption{color:#afc5df;padding-bottom:8px}
+.egitim td,.egitim th{padding:7px 1px;border-bottom:1px solid #31435c}
+.defter{font-size:.85rem;margin:12px 0;color:#9bded9}
+.defter[open],.defter article{padding:14px;border:1px solid #31435c;border-radius:12px;margin-top:10px}
+@media print{.defter,header,.egitim .arac,.egitim .gorus,.egitim .seviyeler button[aria-pressed=false],.egitim select{display:none!important}
+.egitim,.egitim p,.egitim small,.egitim h2,.egitim span,.egitim .amac,.egitim .secili,.egitim caption{color:black!important}
+.egitim section{break-inside:avoid;background:white}
+.egitim .uyari,.egitim .soru{background:white}
+.egitim .atla{display:none}}
+.egitim :focus-visible{outline:3px solid #facc15;outline-offset:3px;scroll-margin-block:5rem}
+.egitim .atla{margin-block:12px}
+@media(forced-colors:active){.egitim :focus-visible{outline-color:Highlight}}

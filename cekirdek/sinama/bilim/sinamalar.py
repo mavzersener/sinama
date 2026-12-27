@@ -15,7 +15,7 @@ import statistics
 from collections import Counter
 
 from ..cekirdek import degerlendirme, veri
-from ..cekirdek.hatalar import SucAnaliziHatasi
+from ..cekirdek.hatalar import KullanimHatasi, SucAnaliziHatasi
 from ..cekirdek.iliski import _gammaincc
 from . import rak
 
@@ -325,6 +325,17 @@ def seri(kaynak, kayitlar, yurut, mo_alan):
 Z_IKI = statistics.NormalDist().inv_cdf(1 - ALFA / 2)   # iki yönlü, ≈ 1,96
 MIN_ETKI_GUN = 90        # öncesi/sonrası penceresinin en kısa uzunluğu
 SON_DONEM_GUN = 90       # ortalamaya dönüş: müdahale öncesi "son" dönem
+ETKI_SURUMU = "sinama-etki-v1.4"
+TAMPON_ORAN_SINIRI = 2.0  # İki kat artış bile dışlanamıyorsa tampon kanıtı yetersiz.
+
+
+def etki_bolgelerini_dogrula(mudahale, kontrol=None, tampon=None):
+    """Aynı gözlemler birden çok bölge rolünde kullanılamaz."""
+    bolgeler = [mudahale] + [b for b in (kontrol, tampon) if b not in (None, "")]
+    if any(not isinstance(b, str) or not b.strip() for b in bolgeler):
+        raise KullanimHatasi("ETKI bölge adları boş olamaz")
+    if len({b.strip() for b in bolgeler}) != len(bolgeler):
+        raise KullanimHatasi("ETKI müdahale, kontrol ve tampon bölgeleri farklı olmalı")
 
 
 def etki(kaynak, kayitlar, yurut, kaydet, bolge_alan, mudahale, kesinti_tarihi,
@@ -337,6 +348,7 @@ def etki(kaynak, kayitlar, yurut, kaydet, bolge_alan, mudahale, kesinti_tarihi,
     Fisher testiyle kapılı φ); kontrol yoksa müdahale bölgesinin kesintili
     zaman serisidir ve R-ESZAMANLI çözülemez (hüküm en çok KIRILGAN).
     """
+    etki_bolgelerini_dogrula(mudahale, kontrol, tampon)
     kt = veri.tarih_coz(kesinti_tarihi)
     tarihli = []
     for r in kayitlar:
@@ -446,22 +458,33 @@ def etki(kaynak, kayitlar, yurut, kaydet, bolge_alan, mudahale, kesinti_tarihi,
         rakipler.append(_rakip("R-YER-DEGISTIRME", "çözülmedi",
                                "kontrol yok: tampondaki değişim genel eğilimden ayrılamaz"))
     else:
-        r3 = degerlendirme.oran_orani_farki(say[(tampon, False)], say[(tampon, True)],
-                                            say[(kontrol, False)], say[(kontrol, True)],
-                                            phi(tampon), phi(kontrol))
-        if kaydet is not None and r3 is not None:
-            kaydet("yer_degistirme", {k: v for k, v in r3.items() if isinstance(v, (int, float))},
-                   "R-YER-DEGISTIRME", "tampon bölgenin kontrole göre oran oranı")
+        t_o, t_s = say[(tampon, False)], say[(tampon, True)]
+        phi_k = phi(kontrol)
+        r3 = degerlendirme.oran_orani_farki(t_o, t_s, k_o, k_s, phi(tampon), phi_k)
         if r3 is None:
             rakipler.append(_rakip("R-YER-DEGISTIRME", "çözülmedi", "sıfır sayım: oran tanımsız"))
-        elif r3["z"] > Z_TEK:
-            rakipler.append(_rakip("R-YER-DEGISTIRME", "destekleniyor",
-                                   f"tampon bölge kontrole göre arttı (oran {r3['oran']}, z {r3['z']})",
-                                   {"tampon_orani": r3["oran"], "z": r3["z"]}))
         else:
-            rakipler.append(_rakip("R-YER-DEGISTIRME", "dışlandı",
-                                   f"tamponda kontrole göre anlamlı artış yok (oran {r3['oran']}, z {r3['z']})",
-                                   {"tampon_orani": r3["oran"], "z": r3["z"]}))
+            # Tek kontrolü iki kez saymadan, toplam olay sayısındaki net düşüşü sına.
+            grup = {mudahale, tampon}
+            phi_toplam = _yayilim_sinamasi(tarihli, [(grup, bas, kt), (grup, kt, bit)])[0]
+            net = degerlendirme.oran_orani_farki(m_o + t_o, m_s + t_s, k_o, k_s, phi_toplam, phi_k)
+            olcum = {"tampon_orani": r3["oran"], "z": r3["z"], "ga_alt": r3["ga_alt"],
+                     "ga_ust": r3["ga_ust"], "tampon_siniri": TAMPON_ORAN_SINIRI,
+                     "net_oran": net["oran"], "net_z": net["z"], "net_z_esigi": -Z_TEK}
+            if kaydet is not None:
+                kaydet("yer_degistirme", {**r3, **olcum, "net_yayilim": net["dispersiyon_a"]},
+                       "R-YER-DEGISTIRME", "tampon ve müdahale + tampon toplamı kontrole göre")
+            if r3["z"] > Z_TEK:
+                durum, neden = "destekleniyor", "tampon bölge kontrole göre arttı"
+            elif r3["ga_ust"] >= TAMPON_ORAN_SINIRI:
+                durum, neden = "çözülmedi", "tamponda iki kat artış dahi dışlanamıyor"
+            elif net["z"] >= -Z_TEK:
+                durum, neden = "çözülmedi", "müdahale ve tampon toplamında net düşüş gösterilemedi"
+            else:
+                durum, neden = "dışlandı", "net düşüş var, tam kayma dışlandı, kısmi kayma mümkün"
+            rakipler.append(_rakip("R-YER-DEGISTIRME", durum,
+                                   f"{neden} (tampon oranı {r3['oran']}, GA {r3['ga_alt']}–{r3['ga_ust']}, "
+                                   f"net oran {net['oran']}, net z {net['z']})", olcum))
     if gun < 2 * MIN_ETKI_GUN:
         saglamlik.append(f"kısa dönem: kesintinin iki yanında {gun} gün (< {2 * MIN_ETKI_GUN})")
     return birincil, rakipler, saglamlik

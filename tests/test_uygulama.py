@@ -96,6 +96,22 @@ class TestArkaUc(unittest.TestCase):
             self.assertEqual(h["hukum"][alan], ref[alan], alan)
         self.assertTrue(h["uyarilar"])
 
+    def test_etki_bolge_cakismasi_oturum_acmaz(self):
+        arg = {"soru_turu": "ETKI", "amac": "kesifsel", "bolge_alan": "bolge",
+               "mudahale": "M", "kontrol": "K", "tampon": "K", "kesinti_tarihi": "2025-01-01"}
+        r = self.c.post("/api/calisma", json=arg)
+        self.assertEqual((r.status_code, r.json()["hata"]["tur"]), (400, "kullanim"))
+        self.assertFalse(glob.glob(os.path.join(self.kok, "oturumlar", "*.json")))
+
+    def test_kapi_reddinde_sonuc_fazina_atlanmaz(self):
+        oid, y = self.akis({"soru_turu": "YOGUNLASMA", "amac": "kesifsel"},
+                           [{"tarih": "2025-01-01"}] * 5)
+        self.assertEqual(y["hukum"]["kategori"], "ÇEKİMSER")
+        r = self.c.post(f"/api/calisma/{oid}/sonuc",
+                        json={"sonuc_turu": "izlemeye_alindi", "onaylayan": "test"})
+        self.assertEqual(r.status_code, 400)
+        self.assertEqual(self.c.get(f"/api/calisma/{oid}").json()["faz"], "VERI")
+
     def test_plan_hipotez_ve_insan_onayi(self):
         r = self.c.post("/api/calisma", json={"soru_turu": "ARTIS", "amac": "kesifsel"}).json()
         oid = r["oturum_id"]
@@ -109,6 +125,10 @@ class TestArkaUc(unittest.TestCase):
         yok = self.c.post(f"/api/calisma/{oid}/sonuc", json={"sonuc_turu": "izlemeye_alindi"})
         self.assertEqual(yok.status_code, 400)
         self.assertEqual(yok.json()["hata"]["tur"], "kullanim")
+        bos = self.c.post(f"/api/calisma/{oid}/sonuc", json={"sonuc_turu": "izlemeye_alindi",
+                                                            "onaylayan": "  \t "})
+        self.assertEqual(bos.status_code, 400)
+        self.assertEqual(self.c.get(f"/api/calisma/{oid}").json()["insan_onaylari"], [])
         var = self.c.post(f"/api/calisma/{oid}/sonuc", json={"sonuc_turu": "izlemeye_alindi",
                                                             "onaylayan": "analist"})
         self.assertEqual((var.status_code, var.json()["faz"]), (200, "SONUC"))
@@ -146,6 +166,15 @@ class TestArkaUc(unittest.TestCase):
         self.assertEqual((o["sutunlar"], len(o["ilk"])), (["tarih", "kanal"], 5))
         self.assertEqual(o["degerler"]["kanal"], ["cevrimici", "karakol"])
         self.assertIsNone(o["degerler"]["tarih"])          # 30'dan çok farklı değer
+        sema = self.c.get("/api/veri/olaylar.csv/sema").json()
+        self.assertEqual(sema, {"ad": "olaylar.csv", "sutunlar": o["sutunlar"], "satir": o["satir"],
+                                "kesildi": False, "degerler": {}})
+        alan = self.c.get("/api/veri/olaylar.csv/sema", params={"alan": "kanal"}).json()
+        self.assertNotIn("ilk", alan)
+        self.assertEqual(alan["degerler"], {"kanal": ["cevrimici", "karakol"]})
+        cok = self.c.get("/api/veri/olaylar.csv/sema", params={"alan": "tarih"}).json()
+        self.assertEqual(cok["degerler"], {"tarih": None})
+        self.assertEqual(self.c.get("/api/veri/yok.csv/sema").status_code, 400)
         oid = self.c.post("/api/calisma", json={"soru_turu": "ARTIS", "amac": "kesifsel",
                                                 "kanal_alan": "kanal"}).json()["oturum_id"]
         self.assertEqual(self.c.post(f"/api/calisma/{oid}/kanit", json={"dosya": "olaylar.csv"}).status_code, 200)
@@ -203,6 +232,13 @@ class TestArkaUc(unittest.TestCase):
             cevap["icerik"] = f"Birincil hipotez {uyg._kucult(kategori)} kaldı."  # Türkçe küçültme (I→ı)
             y = c.post(f"/api/calisma/{oid}/sade", json={"dil": "tr"}).json()
             self.assertEqual((y["kaynak"], y["baglayici"]), ("dil_modeli", False))
+            for yanlis in ("No verdict.", "SUPPORTED", f"{kategori} or SUPPORTED",
+                           f"{kategori}XYZ", f"{kategori} with high confidence"):
+                with self.subTest(metin=yanlis):
+                    cevap["icerik"] = yanlis
+                    self.assertEqual(c.post(f"/api/calisma/{oid}/sade", json={"dil": "en"}).status_code, 422)
+            cevap["icerik"] = f"The verdict is {kategori}."
+            self.assertEqual(c.post(f"/api/calisma/{oid}/sade", json={"dil": "en"}).status_code, 200)
 
     def test_on_yuz_yoksa_bilgi(self):
         if os.path.isfile(os.path.join(uyg.WEB_DIST, "index.html")):

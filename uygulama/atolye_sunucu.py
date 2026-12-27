@@ -664,8 +664,9 @@ def bagla(app: FastAPI, kok, arac_calistir, motor, hata_sinifi, ajan_url=None, k
 
     # ── /atolye/ statik ön yüz (SPA geri dönüşlü) ───────────────────────
     @app.get("/atolye", include_in_schema=False)
-    def atolye_kok():
-        return RedirectResponse("/atolye/", status_code=307)
+    def atolye_kok(request: Request):
+        sorgu = request.url.query
+        return RedirectResponse("/atolye/" + ("?" + sorgu if sorgu else ""), status_code=307)
 
     @app.get("/atolye/{yol:path}", include_in_schema=False)
     def atolye(yol: str):

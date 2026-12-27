@@ -105,7 +105,8 @@ class TestK17_AuditSozlesme(unittest.TestCase):
                              "telefon": "05551112233"}, 120, 3.5, False)  # bekci:izin (sentetik)
         finally:
             ortak.AUDIT = eski
-        icerik = open(dosya, encoding="utf-8").read()
+        with open(dosya, encoding="utf-8") as f:
+            icerik = f.read()
         self.assertIn("csv_yolu", icerik)          # anahtar var
         self.assertIn("magdur_ad", icerik)          # anahtar var
         self.assertNotIn("Vatandas", icerik)        # değer YOK

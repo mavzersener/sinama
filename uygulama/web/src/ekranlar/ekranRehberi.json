@@ -1,0 +1,32 @@
+[
+  {
+    "baslik": "İki dönemi okuyun",
+    "adim": "Temel ekranında Tüm ilçe seçiliyken önce dönem sayılarına bakın. İlk 30 günde 50, son 30 günde 62 hırsızlık kaydı var. Çubuklar aynı başlangıçtan çizildiği için aralarındaki farkı karşılaştırabilirsiniz.",
+    "yorum": "12 ek kayıt, önceki 50 kaydın %24’üdür. Bu oran kayıtların değişimini anlatır. Nedeni araştırmak için iki dönemde kullanılan başvuru kanallarını karşılaştırın."
+  },
+  {
+    "baslik": "Önce verinin sınırlarını görün",
+    "adim": "Veri kalitesini incele düğmesine basın. Turuncu çubuk tam tekrarların payını, yeşil çubuklar tarih ve konum kontrollerini gösterir. Her satırın paydası aynı 10 kayıttır.",
+    "yorum": "10 satırdan 8’inin tarihi okunabiliyor. Bir tam tekrar var. İki sorunun aynı satırda olup olmadığını bilmeden bu sayıları birbirinden çıkarmayın. Koordinat olmadığı için bu veriden konum haritası üretilemez."
+  },
+  {
+    "baslik": "İlçe artışını mahallelere ayırın",
+    "adim": "Güneydere uygulamasını açın. Ortadaki dikey çizgi sıfırı gösterir. Sağdaki çubuklar artışı, soldaki çubuk azalışı gösterir. Yayla’nın çubuğu yok çünkü iki dönemde de 10 kayıt var.",
+    "yorum": "Çınar’daki 9 ve İstasyon’daki 5 ek kayıt, Kıyı’daki 2 kayıtlık düşüşle birlikte 12 kayıtlık ilçe artışını açıklar. Kıyı’yı seçtiğinizde ilk grafikte 15’ten 13’e düşüş görürsünüz. Mahalle ve ilçe aynı yönde değişmek zorunda değildir."
+  },
+  {
+    "baslik": "Sıçramayı ortadaki değerlerle karşılaştırın",
+    "adim": "Dağılımı özetle düğmesine basın. İlk altı günde günlük sayım 0 ile 2 arasındayken yedinci gün 13 kayıt var. Çubuk üzerindeki sayı, o gün kaydedilen adettir.",
+    "yorum": "İlk ve üçüncü çeyrek arasındaki fark 1 kayıttır. Bu küçük fark, son günün yüksek değerini ortadan kaldırmaz. Olay ve kayıt tarihlerini karşılaştırarak son gün toplu veri girişi olup olmadığını araştırın."
+  },
+  {
+    "baslik": "Aynı ayı farklı yıllarda izleyin",
+    "adim": "Ayları karşılaştır düğmesine basın. Her satır bir yıl, her sütun bir aydır. Bir çubuk seçtiğinizde ayın adı ve kayıt sayısı grafiğin üstünde görünür. Görselde Mart 2025 seçilidir.",
+    "yorum": "Mart ayında 2023’te 92, 2024’te 99, 2025’te 188 kayıt var. Farkı yorumlamadan önce verinin hangi kanallardan geldiğini ve eksik gün bulunup bulunmadığını kontrol edin."
+  },
+  {
+    "baslik": "Grafikten yönetici özetine geçin",
+    "adim": "Önce Güneydere grafiğinde dönemleri ve sayıları doğrulayın. Alıştırmada bulguyu, sınırlılığı ve sonraki adımı ayrı ayrı seçin. Uygun seçimlerin ardından Çalışmayı indir düğmesi görünür.",
+    "yorum": "Bulguyu sayı ve süreyle somutlaştırın. Örneğin Güneydere’de son 30 günde 62 hırsızlık kaydı alındı, önceki 30 günde 50 kayıt vardı. Bildirim kanalındaki değişimin payını incelemek için iki dönemde ortak kullanılan kanalları karşılaştırın."
+  }
+]

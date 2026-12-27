@@ -10,7 +10,13 @@ cd "$(git rev-parse --show-toplevel)"
 export PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1
 . ./.githooks/_python.sh
 "$PY" betikler/veri_bekcisi.py --staged
-"$PY" -m unittest discover -s tests -q
+# Testler kendi geçici depolarını kurar. Üst deponun dizin ve index
+# değişkenlerini taşımak, bağlı çalışma ağacında yanlış depoya yazdırır.
+(
+  yerel_degiskenler=$(git rev-parse --local-env-vars)
+  unset $yerel_degiskenler
+  "$PY" -m unittest discover -s tests -q
+)
 if git diff --cached --name-only | grep -q '^cekirdek/'; then
   echo "[kapı] çekirdek birim testleri"
   (cd cekirdek && "$PY" -m unittest discover -s tests -q)

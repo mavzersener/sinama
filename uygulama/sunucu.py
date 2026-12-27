@@ -30,7 +30,7 @@ from fastapi.responses import JSONResponse  # noqa: E402
 from fastapi.staticfiles import StaticFiles  # noqa: E402
 
 from sinama.arayuz import sunucu as cekirdek_sunucu  # noqa: E402
-from sinama.bilim import sablon, sinamalar  # noqa: E402
+from sinama.bilim import hukum as bilim_hukmu, sablon, sinamalar  # noqa: E402
 from sinama.cekirdek import guvenlik, veri  # noqa: E402
 from sinama.cekirdek.hatalar import SucAnaliziHatasi  # noqa: E402
 
@@ -76,6 +76,24 @@ def depo_icinde_mi(yol):
 def _kucult(metin):
     """Türkçe büyük/küçük harf duyarlı küçültme (İ → i, I → ı)."""
     return metin.replace("İ", "i").replace("I", "ı").lower()
+
+
+_INGILIZCE_KATEGORI = {"DESTEKLENDİ": "SUPPORTED", "KIRILGAN": "FRAGILE",
+                       "BELİRSİZ": "INCONCLUSIVE", "ÇELİŞKİLİ": "CONTRADICTED",
+                       "ÇEKİMSER": "ABSTAIN"}
+
+
+def _sade_gecerli(metin, kategori, ingilizce):
+    """Her iki dilde tam kategori sözcüğünü denetler. Anlam doğrulaması yapmaz."""
+    if not metin or re.search(r"[\d%‰]|\b(?:confidence|probabilit\w*|percent\w*|likelihood|"
+                              r"olasılı\w*|yüzde\w*|güven puan\w*)\b", metin, re.I):
+        return False
+    sozcukler = re.findall(r"\w+", metin)
+    tr = {_kucult(k): k for k in bilim_hukmu.KATEGORILER}
+    en = {v.lower(): k for k, v in _INGILIZCE_KATEGORI.items()}
+    turkce = {tr[_kucult(s)] for s in sozcukler if _kucult(s) in tr}
+    diger = {en[s.lower()] for s in sozcukler if s.lower() in en}
+    return (ingilizce or not diger) and (turkce | diger) == {kategori}
 
 
 def kural_onerisi(soru):
@@ -171,6 +189,7 @@ def uygulama_olustur(veri_koku=None, dil_modeli_url=VARSAYILAN_DIL_MODELI):
     def saglik():
         """Sürüm, veri kökü ve dil modelinin erişilebilirliği."""
         return {"durum": "hazir", "surum": SURUM, "sinama_surumu": sinamalar.SINAMA_SURUMU,
+                "etki_sinama_surumu": sinamalar.ETKI_SURUMU,
                 "veri_koku": kok, "dil_modeli": dil_modeli_erisilebilir(dil_modeli_url)}
 
     @app.post("/api/oneri")
@@ -237,14 +256,14 @@ def uygulama_olustur(veri_koku=None, dil_modeli_url=VARSAYILAN_DIL_MODELI):
         if not dil_modeli_erisilebilir(dil_modeli_url):
             return JSONResponse(status_code=503, content={"hata": {"tur": "dil_modeli",
                                 "mesaj": "dil modeli erişilemiyor", "oneri": None}})
+        etiket = _INGILIZCE_KATEGORI[h["kategori"]] if dil == "İngilizce" else h["kategori"]
         metin = _sohbet(dil_modeli_url, f"Aşağıdaki bilimsel hükmü {dil} sade dille, iki üç "
                         "cümleyle açıkla. Kategoriyi aynen koru, yeni bilgi ekleme, HİÇ SAYI ya da "
                         "yüzde yazma, olasılık ifade etme.",
-                        json.dumps({"kategori": h["kategori"], "ifade": h["ifade"],
+                        json.dumps({"kategori": etiket, "ifade": h["ifade"],
                                     "kurallar": [k["girdi"] for k in h["kurallar"]]},
                                    ensure_ascii=False))
-        kategori_yok = dil == "Türkçe" and _kucult(h["kategori"]) not in _kucult(metin or "")
-        if not metin or re.search(r"\d", metin) or kategori_yok:
+        if not _sade_gecerli(metin, h["kategori"], dil == "İngilizce"):
             return JSONResponse(status_code=422, content={"hata": {"tur": "dil_modeli",
                                 "mesaj": "dil modeli çıktısı sözleşmeyi bozdu (sayı ya da kategori)",
                                 "oneri": None}})
@@ -282,21 +301,46 @@ def uygulama_olustur(veri_koku=None, dil_modeli_url=VARSAYILAN_DIL_MODELI):
             f.write(icerik)
         return {"ad": ad, "boyut": len(icerik)}
 
-    @app.get("/api/veri/{ad}/onizleme")
-    def onizleme(ad: str):
-        """Sütunlar, satır sayısı ve ilk beş satır (alan seçimi için)."""
+    def _veri_bilgisi(ad, alan=None, eski=False):
         try:
             with _MOTOR:
                 satirlar = veri.csv_yukle(os.path.join("veri", os.path.basename(ad)))
+                kesildi = bool(veri.son_okuma.get("kesildi"))
         except (SucAnaliziHatasi, OSError, ValueError) as e:
             return _hata_yaniti(e)
         sutunlar = list(satirlar[0].keys()) if satirlar else []
         degerler = {}
-        for s in sutunlar:   # kategorik alanların değerleri (müdahale/kontrol seçimi için)
-            farkli = sorted({str(r.get(s)) for r in satirlar if str(r.get(s) or "").strip()})
-            degerler[s] = farkli if len(farkli) <= ONIZLEME_DEGER_SINIRI else None
-        return {"ad": ad, "sutunlar": sutunlar, "satir": len(satirlar), "ilk": satirlar[:5],
-                "degerler": degerler, "kesildi": bool(veri.son_okuma.get("kesildi"))}
+        for s in sutunlar:
+            if not eski and s != alan:
+                continue
+            farkli = set()
+            for satir in satirlar:
+                deger = satir.get(s)
+                if deger is not None and str(deger).strip():
+                    farkli.add(str(deger))
+                    if len(farkli) > ONIZLEME_DEGER_SINIRI:
+                        break
+            degerler[s] = sorted(farkli) if len(farkli) <= ONIZLEME_DEGER_SINIRI else None
+        bilgi = {"ad": ad, "sutunlar": sutunlar, "satir": len(satirlar),
+                 "degerler": degerler, "kesildi": kesildi}
+        if eski:
+            bilgi["ilk"] = satirlar[:5]
+        return bilgi
+
+    @app.get("/api/veri/{ad}/sema")
+    def sema(ad: str, alan: str | None = None):
+        """Ham satır olmadan sütunlar ve yalnız seçilen alanın sınırlı değer listesi."""
+        return _veri_bilgisi(ad, alan=alan)
+
+    @app.get("/api/veri/{ad}/onizleme", deprecated=True)
+    def onizleme(ad: str):
+        """Eski istemciler için ilk beş satırı da döndürür. Yeni istemciler /sema kullanır."""
+        return _veri_bilgisi(ad, eski=True)
+
+    from . import egitim
+    egitim.bagla(app, arac)
+    from . import banka
+    banka.bagla(app, kok)
 
     # A6 Atölye (ADR-004): aynı süreç, aynı motor kilidi; Rehberli'nin "/" bağlamasından ÖNCE.
     app.state.atolye = atolye_sunucu.bagla(app, kok, cekirdek_sunucu.arac_calistir, _MOTOR,

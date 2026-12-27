@@ -1,0 +1,10 @@
+.izgara .cift{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.izgara .hucreler{display:grid;aspect-ratio:1;margin:8px 0;max-width:380px}
+.egitim .izgara .hucreler button{border-radius:0;border:1px solid #101a2d;padding:0;justify-content:center;font-variant-numeric:tabular-nums;font-size:clamp(.8rem,2vw,1.05rem);print-color-adjust:exact}
+.izgara .hucreler button:is(:focus-visible,[aria-pressed=true]){outline:3px solid #fb923c;outline-offset:-4px}
+.izgara .anahtar,.izgara .anahtar span{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.84rem}
+.izgara .anahtar{margin:18px 0}
+.izgara .anahtar i{height:14px;width:14px;border-radius:3px;border:1px solid #718699}
+.egitim .izgara figure p{font-size:.85rem;margin-bottom:4px}
+@media(max-width:680px){.izgara .cift{grid-template-columns:1fr}}
+@media print{.izgara .anahtar i{print-color-adjust:exact}.izgara figure{break-inside:avoid}}

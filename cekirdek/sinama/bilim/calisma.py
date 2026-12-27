@@ -55,15 +55,31 @@ def _bilimsel(d):
     return b
 
 
+def _sinama_surumu(b):
+    """Bağlanmış eski kanıtı yeni yöntemle üretilmiş gibi gösterme."""
+    if b["soru_turu"] != "ETKI":
+        return sinamalar.SINAMA_SURUMU
+    if "kanit" in b:
+        return b["kanit"].get("sinama_surumu", "sinama-v1.3")
+    return sinamalar.ETKI_SURUMU
+
+
 def _protokol_metni(b):
     """Kilidin dondurduğu protokol: hipotez seti + analiz parametreleri + sürümler.
     Parametreler (kontrol bölgesi, kesinti tarihi, kanal alanı...) araştırmacının
     serbestlik derecesidir; veriden önce sabitlenmezse ön-kayıt eksik kalır."""
-    return json.dumps({"hipotezler": b["hipotezler"], "parametreler": b["parametreler"],
-                       "surumler": {"rak": b["rak_surumu"], "sablon": b["sablon_surumu"],
-                                    "kural": b["kural_surumu"],
-                                    "sinama": sinamalar.SINAMA_SURUMU}},
-                      ensure_ascii=False, sort_keys=True)
+    protokol = {"hipotezler": b["hipotezler"], "parametreler": b["parametreler"],
+                "surumler": {"rak": b["rak_surumu"], "sablon": b["sablon_surumu"],
+                             "kural": b["kural_surumu"], "sinama": _sinama_surumu(b)}}
+    if _sinama_surumu(b) == sinamalar.ETKI_SURUMU:
+        protokol["yer_degistirme"] = _kayma_kosullari()
+    return json.dumps(protokol, ensure_ascii=False, sort_keys=True)
+
+
+def _kayma_kosullari():
+    """Veriyi görmeden plana ve doğrulayıcı kilidine yazılan dışlama koşulları."""
+    return {"tampon_ga_ust_siniri": sinamalar.TAMPON_ORAN_SINIRI,
+            "net_z_esigi": -sinamalar.Z_TEK, "alfa": sinamalar.ALFA}
 
 
 def baslat(soru_turu, amac, onaylayan=None, soru=None, **parametreler):
@@ -100,6 +116,7 @@ def baslat(soru_turu, amac, onaylayan=None, soru=None, **parametreler):
             raise KullanimHatasi("ETKI sorusu için bolge_alan, mudahale ve kesinti_tarihi zorunlu")
         if veri.tarih_coz(p["kesinti_tarihi"]) is None:
             raise KullanimHatasi("kesinti_tarihi çözülemedi")
+        sinamalar.etki_bolgelerini_dogrula(p["mudahale"], p.get("kontrol"), p.get("tampon"))
 
     d = dongu.AnalizDongusu({"karar": soru or f"{soru_turu} sorusu", "soru_turu": soru_turu,
                              "urun_turu": URUN_TURU[soru_turu]}, mod="resmi", amac=amac)
@@ -213,7 +230,11 @@ def sinama_plani(d):
             rakipler.append({"kod": h["kimlik"], "sinama": SERBEST_SINAMA, "cozulebilir": False,
                              "gereksinim": "serbest rakip", "sonraki_kanit": h["sonraki_kanit"]})
         else:
-            rakipler.append(_rakip_plani(h["kimlik"], p))
+            plan = _rakip_plani(h["kimlik"], p)
+            if h["kimlik"] == "R-YER-DEGISTIRME" and _sinama_surumu(b) == sinamalar.ETKI_SURUMU:
+                plan["sinama"] = "tampon ve müdahale + tampon toplamı için kontrolle karşılaştırma"
+                plan["dislama_kosullari"] = _kayma_kosullari()
+            rakipler.append(plan)
     nedenler = []
     if d.manifesto.get("amac") != "dogrulayici":
         nedenler.append(f"{d.manifesto.get('amac')} çalışma en çok KIRILGAN")
@@ -224,7 +245,7 @@ def sinama_plani(d):
     return {"soru_turu": tur, "amac": d.manifesto.get("amac"), "birincil": birincil,
             "rakipler": rakipler,
             "ulasilabilir_en_ust": "KIRILGAN" if nedenler else "DESTEKLENDİ",
-            "tavan_nedenleri": nedenler, "sinama_surumu": sinamalar.SINAMA_SURUMU}
+            "tavan_nedenleri": nedenler, "sinama_surumu": _sinama_surumu(b)}
 
 
 def kanit_bagla(d, kaynak, kayitlar, yurut_ham, kapi_karari):
@@ -247,6 +268,8 @@ def kanit_bagla(d, kaynak, kayitlar, yurut_ham, kapi_karari):
         raise KullanimHatasi(f"kanıt yalnız bir kez ve PLAN fazında bağlanır; mevcut faz: "
                              f"{d.manifesto['faz']}", oneri="hukum ile hükmü alın")
     tur, p = b["soru_turu"], b["parametreler"]
+    if tur == "ETKI":
+        sinamalar.etki_bolgelerini_dogrula(p.get("mudahale"), p.get("kontrol"), p.get("tampon"))
     if d.manifesto.get("amac") == "dogrulayici":
         d.protokol_kilitle(_protokol_metni(b), b["onaylayan"])
 
@@ -297,6 +320,8 @@ def kanit_bagla(d, kaynak, kayitlar, yurut_ham, kapi_karari):
                  for h in b["hipotezler"] if h.get("serbest")]
     b["kanit"] = {"birincil": birincil, "rakipler": rakipler, "saglamlik": saglamlik,
                   "sinamalar": sinama_izi}
+    if tur == "ETKI":
+        b["kanit"]["sinama_surumu"] = sinamalar.ETKI_SURUMU
     return b["kanit"]
 
 
@@ -330,7 +355,7 @@ def hukum_uret(d, log_dir):
         dongu.kaydet(d, log_dir)
         zincir = kanit.dogrula(log_dir, d.manifesto["oturum_id"])
         paket = {"soru_turu": b["soru_turu"], "amac": d.manifesto.get("amac"),
-                 "sinama_surumu": sinamalar.SINAMA_SURUMU,
+                 "sinama_surumu": _sinama_surumu(b),
                  "kilitli": _onkayit_gecerli(d, b),
                  "zincir_saglam": bool(zincir.get("saglam")), "birincil": k["birincil"],
                  "rakipler": k["rakipler"], "saglamlik": k["saglamlik"]}

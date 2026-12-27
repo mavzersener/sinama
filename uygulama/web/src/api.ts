@@ -29,7 +29,7 @@ async function istek<T>(yol: string, secenek: RequestInit = {}): Promise<T> {
 
 const post = (govde?: unknown): RequestInit => ({ method: "POST", body: JSON.stringify(govde ?? {}) })
 
-export type Saglik = { durum: string; surum: string; sinama_surumu: string; veri_koku: string; dil_modeli: boolean }
+export type Saglik = { durum: string; surum: string; sinama_surumu: string; etki_sinama_surumu?: string; veri_koku: string; dil_modeli: boolean }
 export type Onizleme = { ad: string; sutunlar: string[]; satir: number; degerler: Record<string, string[] | null>; kesildi: boolean }
 export type Hipotez = {
   kimlik: string
@@ -112,7 +112,8 @@ export const api = {
     if (!y.ok) throw new ApiHatasi(govde?.hata?.mesaj ?? `HTTP ${y.status}`, govde?.hata?.tur, govde?.hata?.oneri)
     return govde as { ad: string; boyut: number }
   },
-  onizleme: (ad: string) => istek<Onizleme>(`/api/veri/${encodeURIComponent(ad)}/onizleme`),
+  sema: (ad: string, alan?: string) =>
+    istek<Onizleme>(`/api/veri/${encodeURIComponent(ad)}/sema${alan ? "?alan=" + encodeURIComponent(alan) : ""}`),
   calismaBaslat: (govde: Record<string, string>) => istek<CalismaYaniti>("/api/calisma", post(govde)),
   durum: (id: string) => istek<Manifesto>(`/api/calisma/${id}`),
   plan: (id: string) => istek<Plan>(`/api/calisma/${id}/plan`),

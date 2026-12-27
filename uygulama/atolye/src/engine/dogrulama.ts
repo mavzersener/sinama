@@ -189,7 +189,7 @@ function ustAkisSutunlari(hedefId: string, nodes: Node<NodeData>[], edges: Edge[
       if (gorulen.has(id)) continue;
       gorulen.add(id);
       const n = harita.get(id);
-      const yuklenen = (n?.data.config?._veriKaynagi as VeriKaynagi | undefined)?.columns
+      const yuklenen = n?.data.config?._banka ? ['donem','sayi'] : (n?.data.config?._veriKaynagi as VeriKaynagi | undefined)?.columns
         ?? (n?.data.config?._uploadedData as { columns?: string[] } | undefined)?.columns;
       const sutunlar = n?.data.result?.columns?.length ? n.data.result.columns : yuklenen;
       if (sutunlar?.length) return [...sutunlar];
@@ -257,6 +257,6 @@ const HEP_DEMO_KAYNAK = new Set(['db_source', 'api_source', 'pts_source', 'anpr_
  */
 export function demoKaynagiMi(tip: string, config: Record<string, unknown> | null | undefined): boolean {
   if (HEP_DEMO_KAYNAK.has(tip)) return true;
-  if (tip === 'csv_source') return !config?._veriKaynagi && !config?._uploadedData;
+  if (tip === 'csv_source') return !config?._banka && !config?._veriKaynagi && !config?._uploadedData;
   return false;
 }

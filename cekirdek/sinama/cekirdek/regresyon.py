@@ -86,6 +86,65 @@ def _matris_ters(A):
     return [row[n:] for row in M]
 
 
+def poisson_regresyon(X, y, maruz_kalma, degiskenler, senaryolar):
+    """Log bağlantılı Poisson modeli. Log maruz kalma katsayısı 1'e sabit."""
+    X, y = _tasarim_dogrula(X, y, degiskenler)
+    n, p = len(y), len(X[0]) + 1
+    if (n <= p or not isinstance(maruz_kalma, (list, tuple)) or len(maruz_kalma) != n
+            or not isinstance(degiskenler, (list, tuple)) or not isinstance(senaryolar, list)
+            or any(v < 0 or not v.is_integer() for v in y) or not any(y)):
+        raise VeriHatasi("Sayım, açıklayıcı ve maruz kalma alanlarını kontrol edin.")
+    e = [_sonlu_sayi(t) for t in maruz_kalma]
+    if min(e) <= 0:
+        raise VeriHatasi("Maruz kalma pozitif olmalı.")
+    tasarim = [[1.] + r for r in X]
+
+    def ortalama(r, t):
+        """Maruz kalma süresine göre beklenen sayımı hesaplar."""
+        mu = t * math.exp(math.fsum(a*b for a, b in zip(r, beta)))
+        if mu <= 0 or not math.isfinite(mu):
+            raise VeriHatasi("Beklenen sayım hesaplanamadı.")
+        return mu
+
+    try:
+        beta = [math.log(sum(y)/sum(e))] + [0.]*(p-1)
+        for _ in range(60):
+            mu = [ortalama(r, t) for r, t in zip(tasarim, e)]
+            bilgi = _xtx([[a*math.sqrt(m) for a in r] for r, m in zip(tasarim, mu)])
+            skor = [math.fsum(r[j]*(v-m) for r, v, m in zip(tasarim, y, mu)) for j in range(p)]
+            adim = _gauss_coz(bilgi, skor)
+            if max(map(abs, adim)) < 1e-10:
+                break
+            beta = [a+b for a, b in zip(beta, adim)]
+        else:
+            raise VeriHatasi("Poisson modeli yakınsamadı.")
+        kov = _matris_ters(bilgi)
+        katsayilar = []
+        for j, ad in enumerate(["sabit"]+list(degiskenler)):
+            se = math.sqrt(kov[j][j])
+            b = beta[j]
+            katsayilar.append(dict(ad=ad, beta=b, se=se, carpan=math.exp(b),
+                                   alt=math.exp(b-1.96*se), ust=math.exp(b+1.96*se)))
+        artik = [(v-m)/math.sqrt(m) for v, m in zip(y, mu)]
+        yayilim = math.fsum(a*a for a in artik)/(n-p)
+        beklenen = []
+        for s in senaryolar:
+            if not isinstance(s, dict) or not isinstance(s.get("X"), list) or len(s["X"]) != p-1:
+                raise VeriHatasi("Senaryo tasarıma uymuyor.")
+            t = _sonlu_sayi(s.get("maruz_kalma"))
+            if t <= 0:
+                raise VeriHatasi("Senaryoda pozitif maruz kalma gerekli.")
+            beklenen.append(ortalama([1.] + [_sonlu_sayi(x) for x in s["X"]], t))
+        if not math.isfinite(yayilim) or not all(math.isfinite(c["se"]) for c in katsayilar):
+            raise VeriHatasi("Model tanıları sonlu değil.")
+        return dict(katsayilar=katsayilar, yayilim=yayilim, beklenen=beklenen,
+                    uyum=mu, artik=artik, sd=n-p)
+    except VeriHatasi:
+        raise
+    except (ArithmeticError, ValueError):
+        raise VeriHatasi("Poisson modelinde sayısal sınır aşıldı.") from None
+
+
 def coklu_ols(X, y, adlar=None, vif_hesapla=True):
     """
     Çoklu doğrusal regresyon (OLS).

@@ -1,0 +1,62 @@
+.temel-duzen>section+section{margin-top:18px}
+.temel-duzen .oyku{background:#12233a}
+.egitim .gunler{display:flex;gap:6px;padding:28px 0 34px;height:210px}
+.gunler div{position:relative;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;flex:1;border-bottom:1px solid #567087}
+.gunler span{position:absolute;top:100%;font-size:.8rem;padding-top:5px;white-space:nowrap}
+.gunler i{width:72%;border-radius:5px 5px 0 0}
+.gunler b{line-height:24px}
+@media(min-width:850px),print{
+.temel-gorsel{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;margin-top:14px}
+.egitim .temel-gorsel .mahalle-fark{margin:0;border-top:none;border-left:1px solid #33465e;padding-left:22px}
+.egitim .temel-gorsel h3{margin:0}
+.temel-gorsel .gosterge{margin-top:0}
+}
+@media(max-width:560px){.gunler span{font-size:.65rem}.egitim .gunler{gap:2px}}
+.egitim .gosterge,.ceyrekler{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:20px 0;font-variant-numeric:tabular-nums}
+.gosterge b,.ceyrekler b{display:flex;font-size:2rem;align-items:center;gap:3px;line-height:1.2}
+.egitim .gosterge small{display:block;font-size:.8rem}
+.gosterge .degisim{padding:10px 14px;background:#103538;border:1px solid #215051;border-radius:12px}
+.gosterge .degisim b{font-size:1.2rem;color:#86f5db}
+.egitim .ozet-grafik figcaption,.egitim .ders-grafik figcaption{margin-top:18px;background:#192d42;border-radius:10px;padding:14px;color:#deebfa;font-size:.94rem}
+.egitim .ozet-grafik p,.egitim .mahalle-fark p{margin:4px 0;color:#cddbec}
+.egitim .mahalle-fark{margin-top:20px;border-top:1px solid #31435c}
+.egitim .mahalle-fark button[aria-pressed]{display:grid;width:100%;grid-template-columns:78px 1fr 38px;gap:4px;align-items:center;background:transparent;padding:9px 8px;color:#edf6ff;text-align:left}
+.egitim .mahalle-fark button[aria-pressed=true],.egitim .mahalle-fark button[aria-pressed]:hover{background:#23364e;outline:1px solid #486281}
+.egitim .mahalle-fark strong{text-align:right;font-variant-numeric:tabular-nums}
+.mahalle-fark .eksen{position:relative;height:15px;background:#1d3048;border-radius:4px}
+.mahalle-fark .eksen:before{content:"";position:absolute;left:50%;top:-6px;height:27px;border-left:1px solid #a4b6c9}
+.mahalle-fark i{position:absolute;top:0;height:100%;border-radius:3px}
+.mahalle-fark .eksi{right:50%;background:#ffbc7d}
+.mahalle-fark .arti{left:50%;background:#5eead4}
+.mahalle-fark .yonler{display:flex;justify-content:space-between;margin:16px 50px 0 90px;font-size:.8rem;color:#70e9ce}
+.mahalle-fark .yonler span:first-child{color:#ffbc7d}
+.egitim .mahalle-fark figcaption{margin-top:12px}
+.egitim .ders-grafik{margin-top:18px;border:1px solid #34475d;padding:16px;border-radius:14px;background:#0b172a}
+.egitim .ders-grafik h3{margin-top:0}
+.kalite{margin-top:16px}
+.kalite>div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:.94rem}
+.kalite .iz{background:#263d58;border-radius:4px;margin-top:6px;height:16px}
+.kalite i{display:block;height:100%;border-radius:4px}
+.ceyrekler span{flex:1;text-align:center;color:#c0d5ef;font-size:.87rem}
+.ceyrekler b{justify-content:center;margin-top:8px;color:#71e7d1}
+.egitim .aylar{display:grid;grid-template-columns:42px repeat(12,minmax(0,1fr));gap:3px;height:112px;align-items:end;padding:8px 0 22px;border-bottom:1px solid #38506a}
+.aylar strong{font-size:.82rem;align-self:center}
+.egitim .aylar button{height:100%;display:flex;align-items:end;padding:0;position:relative;background:#172943;border-radius:4px}
+.aylar i{display:block;width:100%;background:#66b8e4;border-radius:4px}
+.egitim .aylar button[aria-pressed=true]{background:#204044}
+.aylar button[aria-pressed=true] i,.aylar button:hover i{background:#68f0ce}
+.egitim .aylar span{position:absolute;top:100%;width:100%;text-align:center;color:#d5e7f7;font-size:.76rem}
+.ay-secim{color:#82f2dc;font-weight:600}
+.egitim .temel-gorsel,.egitim .ders-grafik{print-color-adjust:exact}
+@media(max-width:560px){
+.egitim .gosterge{flex-wrap:wrap;gap:8px}
+.gosterge .degisim{flex-basis:100%;display:flex;align-items:center;justify-content:space-between;padding:9px}
+.egitim .ders-grafik{padding:10px}
+.egitim .aylar{gap:2px;grid-template-columns:35px repeat(12,minmax(0,1fr))}
+}
+@media print{
+.egitim .ders-grafik,.egitim .ozet-grafik,.egitim .mahalle-fark{break-inside:avoid}
+.egitim .ders-grafik,.egitim .gosterge .degisim,.egitim figcaption,.egitim .mahalle-fark button[aria-pressed]{background:white!important;color:black!important}
+.egitim .ders-grafik b,.egitim .mahalle-fark strong,.egitim .ay-secim{color:black}
+.egitim .arac,.egitim .tumune,.egitim .kitap-gecis{display:none!important}
+}

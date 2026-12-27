@@ -45,10 +45,22 @@ export default function SoruEkrani() {
   useEffect(() => {
     api.veriListesi().then((v) => setDosyalar(v.dosyalar)).catch(setHata)
   }, [])
+  const seciliAlan = tur === "ETKI" ? param.bolge_alan : undefined
   useEffect(() => {
+    if (!dosya) return
+    let guncel = true
+    api.sema(dosya, seciliAlan)
+      .then((bilgi) => { if (guncel) setOnizleme(bilgi) })
+      .catch((e) => { if (guncel) setHata(e) })
+    return () => { guncel = false }
+  }, [dosya, seciliAlan])
+
+  const dosyaSec = (ad: string) => {
+    setHata(null)
     setOnizleme(null)
-    if (dosya) api.onizleme(dosya).then(setOnizleme).catch(setHata)
-  }, [dosya])
+    setParam({})
+    setDosya(ad)
+  }
 
   const oner = async () => {
     setHata(null)
@@ -67,14 +79,19 @@ export default function SoruEkrani() {
     try {
       const y = await api.veriYukle(f)
       setDosyalar((await api.veriListesi()).dosyalar)
-      setDosya(y.ad)
+      dosyaSec(y.ad)
     } catch (e) {
       setHata(e)
     }
   }
 
+  const bolgeler = [param.mudahale, param.kontrol, param.tampon]
+    .filter((b): b is string => !!b)
+    .map((b) => b.trim())
+  const bolgeHatasi = tur === "ETKI" && (bolgeler.includes("") || new Set(bolgeler).size !== bolgeler.length)
   const eksik =
-    !dosya ||
+    bolgeHatasi ||
+    !dosya || !onizleme ||
     (amac === "dogrulayici" && !onaylayan.trim()) ||
     PARAMETRELER[tur].some(([ad, zorunlu]) => zorunlu && !param[ad])
 
@@ -160,7 +177,7 @@ export default function SoruEkrani() {
 
       <Bolum baslik={t("soru.veri_etiket")}>
         <div className="flex flex-wrap items-center gap-3">
-          <select className={GIRDI + " max-w-xs"} value={dosya} onChange={(e) => setDosya(e.target.value)}>
+          <select className={GIRDI + " max-w-xs"} value={dosya} onChange={(e) => dosyaSec(e.target.value)}>
             <option value="">{dosyalar.length ? t("soru.veri_sec") : t("soru.veri_yok")}</option>
             {dosyalar.map((d) => (
               <option key={d.ad} value={d.ad}>
@@ -203,7 +220,15 @@ export default function SoruEkrani() {
                 ) : kaynak === "deger" ? (
                   <input className={GIRDI} value={param[ad] ?? ""} onChange={(e) => setParam({ ...param, [ad]: e.target.value })} />
                 ) : (
-                  <select className={GIRDI} value={param[ad] ?? ""} onChange={(e) => setParam({ ...param, [ad]: e.target.value })}>
+                  <select className={GIRDI} value={param[ad] ?? ""} onChange={(e) => {
+                    const secim = { ...param, [ad]: e.target.value }
+                    if (ad === "bolge_alan") {
+                      delete secim.mudahale
+                      delete secim.kontrol
+                      delete secim.tampon
+                    }
+                    setParam(secim)
+                  }}>
                     <option value="">{t("param.yok")}</option>
                     {(onizleme?.sutunlar ?? []).map((s) => (
                       <option key={s}>{s}</option>
@@ -216,6 +241,7 @@ export default function SoruEkrani() {
         </Bolum>
       )}
 
+      {bolgeHatasi && <p role="alert" className="text-amber-300">{t("soru.bolgeHatasi")}</p>}
       <div className="flex justify-end">
         <Button onClick={baslat} disabled={eksik || bekliyor} data-eylem="baslat">
           {t("soru.baslat")}

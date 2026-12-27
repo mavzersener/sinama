@@ -1,1 +1,1 @@
-export const LOGIN_PATH = "/login";
+export const LOGIN_PATH = import.meta.env.BASE_URL + "login";

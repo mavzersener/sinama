@@ -1,6 +1,7 @@
-import { useCallback } from 'react';
+import Merkez from './Merkez'
+import { useCallback, useEffect } from 'react';
 import {
-  ReactFlow,
+  ReactFlow, useReactFlow, useNodesInitialized,
   Background,
   MiniMap,
   Controls,
@@ -27,6 +28,17 @@ const nodeTypes = {
   custom: CustomNode as unknown as Parameters<typeof ReactFlow>[0]['nodeTypes']
 };
 
+function BankayiGoster(){
+  const son = useStore(s=>s.nodes.filter(n=>n.data.config?._banka).at(-1)?.id)
+  const hazir=useNodesInitialized()
+  const {fitView}=useReactFlow()
+  useEffect(()=>{
+    if(!son || !hazir)return
+    const id=requestAnimationFrame(()=>{void fitView({padding:0.25,maxZoom:1})})
+    return ()=>cancelAnimationFrame(id)
+  },[son,hazir,fitView])
+  return null
+}
 function FlowCanvas() {
   const nodes = useStore((s) => s.nodes);
   const edges = useStore((s) => s.edges);
@@ -136,6 +148,7 @@ function FlowCanvas() {
           className="!bg-slate-900 !border-slate-700"
         />
         <Controls />
+        <BankayiGoster/>
       </ReactFlow>
     </div>
   );
@@ -150,10 +163,10 @@ export default function Home() {
 
   // Her bölge kendi hata sınırında: biri düşerse diğerleri çalışmaya devam eder.
   return (
-    <div className="h-screen w-screen flex flex-col bg-slate-950 overflow-hidden">
+    <Merkez><div className="h-screen w-screen flex flex-col bg-slate-950 overflow-hidden">
       <KeyboardShortcuts />
       <HataSiniri bolge="Araç çubuğu"><Toolbar /></HataSiniri>
-      <div className="flex-1 flex overflow-hidden">
+      <div className="relative flex-1 flex overflow-hidden">
         <HataSiniri bolge="Düğüm listesi"><Sidebar /></HataSiniri>
         <div className="flex-1 flex flex-col overflow-hidden">
           <HataSiniri bolge="Çalışma alanı"><FlowCanvas /></HataSiniri>
@@ -165,6 +178,6 @@ export default function Home() {
       <HataSiniri bolge="Anlam paneli" kaplama><AnlamPanel /></HataSiniri>
       <HataSiniri bolge="Rehberli Mod" kaplama kapat={() => setGuidedOpen(false)}><GuidedMode /></HataSiniri>
       <HataSiniri bolge="Akademik Mod" kaplama kapat={() => setAcademicOpen(false)}><AcademicMode /></HataSiniri>
-    </div>
+    </div></Merkez>
   );
 }

@@ -43,9 +43,8 @@ class TestK22_KanitDayanikliligi(unittest.TestCase):
         oturumlar = os.path.join(self.tmp, "oturumlar")
         self.assertEqual([f for f in os.listdir(oturumlar)
                           if f.endswith(".tmp")], [])
-        m = json.load(open(os.path.join(
-            oturumlar, f"{d.manifesto['oturum_id']}.json"),
-            encoding="utf-8"))
+        with open(os.path.join(oturumlar, f"{d.manifesto['oturum_id']}.json"), encoding="utf-8") as f:
+            m = json.load(f)
         self.assertEqual(m["oturum_id"], d.manifesto["oturum_id"])
 
     def test_manifesto_yazim_hatasi_gurultulu_ve_akis_saglam(self):
@@ -110,11 +109,13 @@ class TestK22_KanitDayanikliligi(unittest.TestCase):
         oid = d.manifesto["oturum_id"]
         # zinciri kurcala + manifestoyu geriye al
         yol = kanit._akis_yolu(self.tmp, oid)
-        satirlar = open(yol, encoding="utf-8").read().splitlines()
+        with open(yol, encoding="utf-8") as f:
+            satirlar = f.read().splitlines()
         bozuk = json.loads(satirlar[1])
         bozuk["ozet"] = "KURCALANDI"
         satirlar[1] = json.dumps(bozuk, ensure_ascii=False)
-        open(yol, "w", encoding="utf-8").write("\n".join(satirlar) + "\n")
+        with open(yol, "w", encoding="utf-8") as f:
+            f.write("\n".join(satirlar) + "\n")
         myol = os.path.join(self.tmp, "oturumlar", f"{oid}.json")
         with open(myol, encoding="utf-8") as f:
             m = json.load(f)

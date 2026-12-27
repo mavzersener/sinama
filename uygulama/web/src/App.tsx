@@ -1,3 +1,4 @@
+import Egitim from "./ekranlar/Egitim"
 import { useEffect, useMemo, useState } from "react"
 import { api, type Saglik } from "@/api"
 import { DILLER, DilBaglami, dilKaydet, kayitliDil, useT, type Dil } from "@/i18n"
@@ -29,8 +30,10 @@ function Ust({ ekran, saglik }: { ekran: Ekran; saglik: Saglik | null }) {
             </span>
           ))}
         </nav>
+        <a href="#/kitap" className="text-sm text-teal-300 underline">Kitap ve uygulama</a>
+        {ekran.ad==="soru"&&<a href="#/kitap" className="rounded-lg bg-teal-300 px-3 py-2 text-sm font-semibold text-slate-950">Temel · Görsel sonuç</a>}
         <DilSecici />
-        <a className="text-xs text-sky-300 underline" href="/atolye/" title={t("uyg.atolye_aciklama")}>
+        <a className="text-xs text-sky-300 underline" href="/atolye/?ekran=banka" title={t("uyg.atolye_aciklama")}>
           {t("uyg.atolye")}
         </a>
         {ekran.ad !== "soru" && (
@@ -43,6 +46,7 @@ function Ust({ ekran, saglik }: { ekran: Ekran; saglik: Saglik | null }) {
         <div className="mx-auto max-w-5xl px-4 pb-2 text-[11px] text-slate-500">
           {saglik.dil_modeli ? t("uyg.dil_modeli_acik") : t("uyg.dil_modeli_kapali")} · {t("uyg.veri_koku")}:{" "}
           <code>{saglik.veri_koku}</code> · {saglik.sinama_surumu}
+          {saglik.etki_sinama_surumu && ` · ${saglik.etki_sinama_surumu}`}
         </div>
       )}
     </header>
@@ -98,8 +102,9 @@ export default function App() {
   return (
     <DilBaglami.Provider value={baglam}>
       <div className="min-h-screen bg-slate-950 text-slate-200">
-        <Ust ekran={ekran} saglik={saglik} />
+        {window.parent===window&&<Ust ekran={ekran} saglik={saglik} />}
         <main className="mx-auto max-w-5xl space-y-4 px-4 py-6">
+          {ekran.ad === "kitap" && <Egitim />}
           {ekran.ad === "soru" && <SoruEkrani />}
           {ekran.ad === "plan" && <PlanEkrani id={ekran.id} />}
           {ekran.ad === "hukum" && <HukumEkrani id={ekran.id} dilModeli={!!saglik?.dil_modeli} />}

@@ -137,7 +137,7 @@ function CustomNode({ id, data, selected }: NodePropsLike) {
 
       {/* Body - config preview */}
       <div className="px-3 py-2">
-        {Object.entries(data.config || {}).slice(0, 2).map(([key, value]) => (
+        {Object.entries(data.config || {}).filter(([key])=>!key.startsWith("_")).slice(0, 2).map(([key, value]) => (
           <div key={key} className="flex items-center gap-1 text-[10px] text-slate-400">
             <span className="text-slate-500 capitalize">{key}:</span>
             <span className="truncate max-w-[120px] text-slate-300">

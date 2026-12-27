@@ -1,0 +1,170 @@
+[
+  {
+    "no": 1,
+    "baslik": "Sorudan ölçüye",
+    "ilke": "Bir ilçe toplantısında “Hırsızlık arttı mı?” sorusu iki farklı beklentiyi taşıyabilir. Nöbet planını yapan amir gelecek haftaki iş yükünü, araştırmacı ise ilçedeki mağduriyetin değişip değişmediğini merak edebilir. İlk soruda gelen başvuru sayısı işe yarar. İkincisinde başvuru yapmayanların deneyimi de önem taşır. Analist iki soruyu tek sayıyla cevaplamaya çalıştığında raporun en kritik kararını farkında olmadan vermiş olur.",
+    "uygulama": "Güneydere uygulamasında ölçtüğümüz büyüklük, eşit süreli iki dönemdeki hırsızlık kayıtlarının sayısıdır. İlk cümleyi bu sınırla kurun. Ardından aynı değişimi üretebilecek iki farklı süreç düşünün. Gerçek olaylar çoğalmış olabilir. Daha erişilebilir bir başvuru kanalı da kayda giren olayların payını artırmış olabilir. Kanalın açılış gününü bilmek, bu ikinci açıklamayı araştırmanın ilk adımıdır.",
+    "olcut": "Sorunun hedefi, coğrafi birimi ve zamanı açıkça belirtildi mi? Gözlem ile açıklama farklı cümlelerde mi?"
+  },
+  {
+    "no": 2,
+    "baslik": "Bir satırın anlamı",
+    "ilke": "Bir tutanakta iki farklı eşya listelendiğinde olayın kimliği değişmez. Eşya tablosuna geçtiğinizde ise tek bir olay, inceleme ekranında iki kez görünebilir. Raporu hazırlarken “kaç kayıt okudum”, “kaç ayrı olay var” ve “kaç eşya kaydedilmiş” sorularını birbirinden ayırın. Her birinin doğru yanıtı farklı olabilir.",
+    "uygulama": "Kalite alıştırmasında aynı satırın yinelenmesiyle aynı olayın farklı bilgiler taşıyan satırlarını ayırt edin. Önce özgün satırları koruyun. Her şüpheli satır için karşılaştırılan alanları ve karar gerekçesini ayrı bir listeye yazın. Geçersiz olay tarihinin yerine başvuru tarihini geçirmek olayları yanlış haftaya taşıyabilir. Tarih belirsizliğini sayıma etkisiyle birlikte raporlayın.",
+    "olcut": "Öğrenci aynı kimlik, tam tekrar ve eksik tarih durumlarını ayrı tanımlayabiliyor mu?"
+  },
+  {
+    "no": 3,
+    "baslik": "Değişimin yönü ve büyüklüğü",
+    "ilke": "Güneydere’de eşit uzunluktaki dönemlerde 50 ve 62 kayıt vardır. Son dönemden öncekini çıkardığımızda 12 ek kayıt buluruz. Başlangıçta 50 kayıt bulunduğu için bu farkın başlangıca oranı 12/50, yani %24’tür. Dönemleri ters çevirirsek başlangıç artık 62 olur. Bu yüzden ters yöndeki yüzde değişim aynı büyüklükte çıkmaz.",
+    "uygulama": "İlçe toplamını oluştururken mahalle yüzdelerinin aritmetik ortalamasını almak her mahalleye aynı ağırlığı verir. Önce kayıt sayılarını toplayın, sonra toplamın değişimini hesaplayın. Başlangıcı sıfır olan bir mahallede yeni kayıtları adet olarak belirtin. Yüzde değişimi tanımsız bırakmak o mahalleyi toplamdan çıkarmayı gerektirmez.",
+    "olcut": "Adet farkı, başlangıç paydası ve yüzde doğru mu? Sıfır başlangıç durumuna ayrı gerekçe verildi mi?"
+  },
+  {
+    "no": 4,
+    "baslik": "Grafiğin taşıdığı iddia",
+    "ilke": "Bir hafta boyunca günlük kayıtlar 0, 1, 1, 2, 2, 2 ve 13 olsun. Çubukları takvim sırasına göre çizmek sıçramanın nerede olduğunu gösterir. Değerleri büyüklük sırasına koyarsanız dağılımı inceleyebilirsiniz, fakat zaman dizisini kaybedersiniz. Veri aynı kalsa da grafik farklı bir soruya yanıt verir.",
+    "uygulama": "Bir günü çıkarıp grafiği yeniden çizmeye karar vermeden önce o günün kaynağını inceleyin. Toplu giriş, geciken bildirim veya gerçek yoğunluk farklı açıklamalardır. Grafiğin altında açık kalan açıklamaları yazın. Yüksek değeri koruyan asıl gösterimi sunup gerekçeli bir ikinci görünüm eklemek, okurun farkı kendisinin değerlendirmesine olanak verir.",
+    "olcut": "Çubuklar sıfırdan başlıyor mu? Yedinci günün 13 kaydı takvim sırasında görünür mü? Toplu veri girişi ile gerçek yoğunluğu ayıracak kontrol önerildi mi?"
+  },
+  {
+    "no": 5,
+    "baslik": "Olayın zamanı ve yeri",
+    "ilke": "Bir kayıt merkezine gece yarısı ulaşan başvuruda olay bir önceki akşam gerçekleşmiş olabilir. Başvuru saatlerinden oluşan grafik danışma masasındaki iş yükünü, olay saatlerinden oluşan grafik olayların zamansal dağılımını anlatır. Her iki grafiği de “olay saati” etiketiyle sunmak, gece vardiyasına ilişkin değerlendirmeyi değiştirebilir.",
+    "uygulama": "Konum için benzer bir ayrım yapın. Olay adresi, buluntu yeri ve kayıt bürosu ayrı alanlardır. Haritaya yalnız geçerli olay konumlarını koyun ve toplamdan kaç kaydın haritada görünmediğini belirtin. Aylık sayım uygulamasında eksik bir ayı fark ederseniz önce o ayın kayıt akışını doğrulayın.",
+    "olcut": "Mart sayımları yıllara göre 92, 99 ve 188 olarak okunmuş mu? Kayıt akışı sorgulanmış mı? Olay konumu olmadan yalnız aylık toplamlarla harita üretilemeyeceği açık mı?"
+  },
+  {
+    "no": 6,
+    "baslik": "Kısa raporda karar sınırı",
+    "ilke": "Yönetici özetinin ilk satırı tek başına okunduğunda da doğru kalmalıdır. “Suç artıyor” ifadesi hangi suçu, hangi dönemi ve hangi ölçüyü kullandığınızı gizler. “Güneydere’de son 30 günde 62 hırsızlık kaydı alındı. Önceki 30 günde 50 kayıt vardı” ifadesi karşılaştırmayı denetlenebilir kılar.",
+    "uygulama": "Sonraki cümlede kararı değiştirebilecek bir belirsizlik seçin. Bildirim koşulları incelenmediyse bunu yazın. Son cümlede somut bir kontrol önerin. Örneğin veri sorumlusu iki dönemde ortak çalışan kanalları belirleyip tabloyu aynı kapsamla yeniden üretebilir. Raporun teknik ekinde kullanılan dosya sürümünü ve dışlanan kayıtları gösterin.",
+    "olcut": "Yalnız özeti okuyan kişi bulguyu ve belirsizliği ayırt edebiliyor mu? Önerinin tamamlandığı nasıl anlaşılacak?"
+  },
+  {
+    "no": 7,
+    "baslik": "İlk açıklamaya itiraz etmek",
+    "ilke": "Taktik değerlendirme çoğu zaman sınırlı sürede yapılır. Bir hipotezi çabuk kurabilmek yararlıdır. Daha sonra hangi bulgu karşısında o hipotezi terk edeceğinizi baştan yazmak da aynı ölçüde önemlidir. Kayıt artışını yeni bir bildirim kanalına bağladıysanız iki dönemde aynı kalan kanallardaki değişime bakın.",
+    "uygulama": "Ortak kanallarda da artış görürseniz yeni kanal açıklamasının tek başına yeterli olup olmadığını yeniden düşünün. Başvuruların kanallar arasında yer değiştirmesi hâlâ mümkündür. Bir sonraki veri talebinizi iki açıklamanın farklı öngördüğü gözleme yöneltin. Bu yöntem, veri toplama listesini kısa ve gerekçeli tutar.",
+    "olcut": "Her hipotez için onu zayıflatabilecek bir gözlem var mı? Rakip açıklama ilk iddianın tekrarı mı?"
+  },
+  {
+    "no": 8,
+    "baslik": "Kayıtları karşılaştırılabilir kılmak",
+    "ilke": "Bir kayıt sistemi geçmişte serbest metinle tutulan giriş biçimini sonradan seçenekli bir alana dönüştürebilir. Yeni dönemde belirli bir yöntemin daha sık görünmesi, daha ayrıntılı kodlamadan kaynaklanabilir. Önce alanın hangi tarihte nasıl doldurulduğunu öğrenin. Eski ve yeni değerleri aynı sözlükle eşleyebildiğiniz dönemi belirleyin.",
+    "uygulama": "Karşılaştırmaya girecek veri tablosunun yanında bir dönüşüm günlüğü saklayın. Eşlemeyi hangi bilgiye dayandırdığınızı ve kararın geri alınabileceği özgün değeri koruyun. Birleştirme sonrasında farklı olay sayısı değiştiyse önceki ve sonraki anahtar kümelerini karşılaştırın. Özellikle hiç eşya kaydı olmayan olayların kaybolmadığını doğrulayın.",
+    "olcut": "Birleştirme öncesi ve sonrası olay anahtarları karşılaştırılmış mı? Belirsiz değerler izlenebiliyor mu?"
+  },
+  {
+    "no": 9,
+    "baslik": "Aday listesi nasıl değişir?",
+    "ilke": "Bir analistin 28 Mayıs akşamında bildikleri ile 30 Mayıs sabahında bildikleri farklı olabilir. Sonradan eklenen alarm kaydını ilk listenin içine sessizce katmak, ilk kararın gerekçesini değiştirmiş olur. Her kesitte olayın gerçekleştiği zamanla bilginin analiste ulaştığı zamanı ayrı kaydedin.",
+    "uygulama": "İş yeri örneğinde ilk tabloyu E01–E04 ile oluşturun. E06’yı dahil eden ikinci bir görünüm hazırlayın. İki tabloda aynı kalan bulgularla tek bir adayın eklenmesine duyarlı bulguları işaretleyin. Yeni bilginin hangi ölçütü değiştirdiğini gösterin. Kişi bağlantısı için bağımsız doğrulama ve insan incelemesi gerekir.",
+    "olcut": "Kesit tarihi, dahil etme ölçütü ve açık adaylar yeniden oluşturulabiliyor mu?"
+  },
+  {
+    "no": 10,
+    "baslik": "Takvim günü ile geçen süre",
+    "ilke": "Mayıs ayının 1, 7, 14 ve 18’inci günlerindeki dört kayıt üç ardışık aralık verir. Takvim farkları 6, 7 ve 4 gündür. Sıraladığınızda ortadaki değer 6 gündür. Bu sayı geçmiş aralıkların özetidir. Bir sonraki olay için randevu saati vermez.",
+    "uygulama": "Saat bilgisi eklenince iki zaman damgası arasındaki tam süre değişir. Süre hesabında ilk ve son kaydın zamanını kontrol edin. Başlangıç ve bitiş saatleri belirsizse tek bir hassas değerin yerine olası süre sınırlarını tartışın. Özellikle aday listesinin hangi ortak özelliklerle kurulduğunu raporda belirtin.",
+    "olcut": "6, 7 ve 4 günlük farklardan ortalama 17/3 gün ve ortanca 6 gün elde edildi mi? Takvim farkı ile geçen süre ayrıldı mı?"
+  },
+  {
+    "no": 11,
+    "baslik": "Eşleşme kadar bilgi kapsamı",
+    "ilke": "İki olay çiftinde de bilinen olumlu özellikler tamamen örtüşebilir. Birinci çiftte altı alan, ikinci çiftte yalnızca iki alan karşılaştırılabiliyorsa iki sonucun bilgi kapsamı farklıdır. Sonuç tablosuna yalnız benzerlik katsayısını koymak bu farkı görünmez kılar.",
+    "uygulama": "Özellik kodlamasında doğrulanmış yokluk, mevcut olduğu bilinen davranış ve bilinmeyen davranış için farklı değerler kullanın. Karşılıklı bilinen alanları seçtikten sonra ortak olumlu özellikleri ve yalnız bir taraftaki olumlu özellikleri sayın. Payda sıfırsa karşılaştırmanın neden tanımsız kaldığını yazın. Ortaklık bilgisini kimlik iddiasına dönüştürmeyin.",
+    "olcut": "Katsayıyla birlikte karşılaştırılan alanların sayısı ve dışlama gerekçesi raporlandı mı?"
+  },
+  {
+    "no": 12,
+    "baslik": "Aynı hedefe dönüş",
+    "ilke": "Konut tekrar örneğinde aynı kimlikte birden fazla kayıt bulunması ile seçilen pencere içinde tekrar görülmesi ayrı sorulardır. K01’in 0. ve 3. gün olayları yedi günlük pencere içindedir. K04’ün 1. ve 12. gün olayları aynı hedefte gerçekleşse de bu zaman ölçütünü karşılamaz.",
+    "uygulama": "Bir olayı takip eden yedi günü gözlemek istiyorsanız inceleme sonundan hemen önce gerçekleşen olaylara aynı takip fırsatını tanımadığınızı unutmayın. Uygun başlangıç kayıtlarını belirleyin veya eksik takip süresini raporlayın. Bu konut örneğindeki E kodları ile önceki bölümlerin iş yeri vakasındaki E kodları farklı veri kümelerine aittir.",
+    "olcut": "Hedef kimliği, süre sınırı ve takip fırsatı açık mı? Çift sayısı ile hedef sayısı karıştırılmış mı?"
+  },
+  {
+    "no": 13,
+    "baslik": "İlçeyi oluşturan farklı hareketler",
+    "ilke": "Güneydere’de Çınar ve İstasyon toplam 14 ek kayıt getirirken Kıyı’da iki kayıt azalmış, Yayla’da sayı değişmemiştir. Bu nedenle ilçenin net artışı 12’dir. İki mahalledeki brüt artışı ilçe farkına bölerek bulunacak pay, diğer yerlerdeki azalmalar nedeniyle yüzde yüzü aşabilir.",
+    "uygulama": "Bir öngörü üretmeden önce geçmişte hangi değişimlerin tekrarlandığını sorun. İki dönem farkı tek başına mevsimsel karşılaştırmaya yetmez. Aynı takvim aylarını, kayıtların kapandığı tarihi ve bildirim kanallarının değişimini yan yana koyun. Beklentinizin hangi koşullarda geçerli olduğunu yazın.",
+    "olcut": "Mahalle farkları ilçe toplamını veriyor mu? Geçmiş örüntünün geleceğe aktarılma koşulları belli mi?"
+  },
+  {
+    "no": 14,
+    "baslik": "Haritanın sınırını değiştirmek",
+    "ilke": "İki noktanın birbirine yakın olması aynı hücrede gösterileceklerini garanti etmez. Hücre sınırı iki noktanın arasından geçebilir. Haritanın başlangıcını kaydırdığınızda noktaların gerçek konumları değişmese bile hücre sayıları değişir.",
+    "uygulama": "Aynı veriyle iki farklı başlangıç konumu deneyin. İkinci haritada da yoğun görünen alanları ve yalnız tek bir ızgarada belirginleşenleri ayırın. Haritalarda aynı renk eşiklerini kullanın. Koordinat belirsizliği hücre boyutuna yakınsa daha ayrıntılı bir harita üretmenin doğuracağı yanıltıcı hassasiyeti tartışın.",
+    "olcut": "Ölçek, sınırlar ve renk aralıkları görülebiliyor mu? Hücre boyutuna duyarlılık açıklanmış mı?"
+  },
+  {
+    "no": 15,
+    "baslik": "Bir bülteni güncellenebilir kılmak",
+    "ilke": "Bir taktik bültenin okuyucusu çoğu zaman onu hazırlayan kişiye soru soramaz. Okuyucuya hangi bilgilerin doğrulanmış, hangilerinin açık olduğunu göstermek gerekir. İlk satırda veri kesiti ve hedef soru bulunmalıdır. Son satırda bir sonraki kontrolün koşulunu belirtin.",
+    "uygulama": "İş yeri örneğinde E06’nın açık incelemede olmasının gerekçesini bir cümleye indirin. Yeni görüntü ya da tutanak geldiğinde hangi alanın değişebileceğini yazın. Bültenin ikinci sürümünde öncekinin tarihini ve karar değişikliğini belirtin. Dağıtım için gerekmeyen tanımlayıcı bilgileri çıkarın.",
+    "olcut": "Sürüm, hedef okuyucu, açık aday ve güncelleme koşulu aynı belgede bulunuyor mu?"
+  },
+  {
+    "no": 16,
+    "baslik": "Düşüşü karşılaştırmak",
+    "ilke": "Eğitim verisinde müdahale alanında olay sayısı 120’den 72’ye, karşılaştırma alanında 120’den 100’e iner. İlk fark −48, ikinci fark −20’dir. Bu iki değişimin farkı −28 kayıttır. İşaret, değişimin karşılaştırma alanına göre yönünü gösterir.",
+    "uygulama": "İki alanın benzer geçmiş eğilimlere sahip olup olmadığını, kayıt kurallarını ve müdahalenin çevreye taşabilecek etkilerini sorgulayın. Yalnız dönem toplamı biliniyorsa bu koşulların tümü doğrulanamaz. Sonucu betimsel bir karşılaştırma olarak yazın. Tampon bölgeleri içeren genişletilmiş değerlendirmeye 23. bölümde dönülecektir.",
+    "olcut": "Öğrenci iki ara farkı gösterebiliyor mu? Etki iddiası için gereken varsayımları belirtiyor mu?"
+  },
+  {
+    "no": 17,
+    "baslik": "Analiz başlamadan verilen kararlar",
+    "ilke": "Araştırma sorusunu bir başka analiste verin. İkiniz farklı birimleri, farklı paydaları veya farklı dönemleri seçiyorsanız soru hâlâ yöntem kararlarına açıktır. Planınıza gözlem birimini, karşılaştırma grubunu, birincil sonucu ve eksik günleri nasıl ele alacağınızı ekleyin.",
+    "uygulama": "Birincil ölçünüz gözlem günü başına kayıt sayısıysa veri aktarımının durduğu günlerin nasıl doğrulanacağını belirtin. Bir yedek plan yazın. Örneğin kesinti günleri güvenilir biçimde ayrılamıyorsa dönem karşılaştırmasını erteleyebilirsiniz. Sonuç görüldükten sonra eklenen kontrolleri keşifsel çalışmalar olarak ayırın.",
+    "olcut": "Başka bir araştırmacı veriye bakmadan aynı seçimleri yapabilir mi? Plandan sapmalar belgelendi mi?"
+  },
+  {
+    "no": 18,
+    "baslik": "Bir aralığı okumak",
+    "ilke": "Eşit uzunluktaki Güneydere dönemlerinde yeni ve eski hızların oranı 62/50 = 1,24’tür. Sınama’nın koşullu hesaplamasında %95 güven aralığı yaklaşık 0,84–1,84 çıkar. Nokta tahmini artış yönündedir. Bununla birlikte eşit hızları temsil eden 1 değeri aralığın içindedir.",
+    "uygulama": "Koşullu test, toplam gözlem sayısı sabit tutulduğunda iki dönemin maruz kalma sürelerini kullanır. Bağımsız olay varsayımını tekrar mağduriyet ve toplu bildirim bakımından değerlendirin. Güven aralığı, bildirilmeyen olaylar veya değişen kayıt sistemi gibi sistematik sorunları kendi başına kapsamaz.",
+    "olcut": "Hız oranının yönü ve eşitlik değeri doğru mu? Belirsizlik ile ölçüm yanlılığı ayrılmış mı?"
+  },
+  {
+    "no": 19,
+    "baslik": "Sayımın arkasındaki büyüklük",
+    "ilke": "Bir bölgede daha fazla konut bulunduğunda aynı konut başına hızla bile daha çok olay beklenebilir. Ticari yoğunlukla olay sayısı arasındaki korelasyonu hesaplamadan önce iki değişkeni birlikte etkileyebilecek bölge büyüklüğünü inceleyin.",
+    "uygulama": "Uygulama ilk adımda iki değişkenli bir Pearson katsayısı verir. Sonraki modelleme adımında gözlem birimini ve maruz kalmayı açıkça belirleyin. Modelin ürettiği beklenen sayılarla gözlenen sayıları karşılaştırın. Büyük artıklar özellikle belirli bir büyüklükteki alanlarda toplanıyorsa modelin bu alanlarda kaçırdığı yapıyı araştırın.",
+    "olcut": "Yıllık kayıt sayısı ve konut sayısı ayrıldı mı? Pearson r = 0,4031 ile ticari yoğunluğun bir birim artışına ait koşullu çarpan 1,376 farklı ölçülerdir. İlk alandaki pozitif artık açıklandı mı? Nedensel iddiadan kaçınıldı mı?"
+  },
+  {
+    "no": 20,
+    "baslik": "Serinin başlangıcı ve sonu",
+    "ilke": "Aylık bir seri, tablonun son satırından daha erken bitebilir. Son ay kapanmamışsa görünen düşüşün bir bölümü henüz gelmeyen başvurulardan kaynaklanabilir. Analiz kesitini kaydettikten sonra gözlem süresi tam olan ayları işaretleyin.",
+    "uygulama": "Hareketli ortalama komşu ayları paylaşır. Bu yüzden düzgün bir çizgi birbirinden bağımsız çok sayıda kanıt anlamına gelmez. Ham seriyi saklayın. Bir kırılmanın hangi tarihte inceleneceğini önceden belirlediyseniz tarihi belgeleyin. Grafiğe baktıktan sonra seçilen bir kırılmayı ayrı bir dönemde kontrol edin.",
+    "olcut": "Ayların tamlığı, seçilen pencere ve ortak gözlemlerin bağımlılığı açıklandı mı?"
+  },
+  {
+    "no": 21,
+    "baslik": "Komşuluğu tanımlamak",
+    "ilke": "İki idari bölge yalnız bir köşede temas edebilir. Ortak kenar ölçütüyle bu bölgeler komşu sayılmazken köşe temasını da alan tanımda komşu olabilir. Aynı veri farklı mekânsal ilişki varsayımlarıyla incelendiğinde sonuçların değişmesi bu nedenle şaşırtıcı değildir.",
+    "uygulama": "Birincil komşuluk kuralını verinin incelenmesinden önce gerekçelendirin. Ardından komşusuz alanları, ağırlıkların nasıl ölçeklendiğini ve alternatif tanımı raporlayın. Çok sayıda yerel karşılaştırma yapılıyorsa tek tek bulunan küçük p değerlerini topluca yorumlamadan önce yanlış keşif sorununu tartışın.",
+    "olcut": "Komşuluk kararı yeniden üretilebiliyor mu? Yalıtılmış alanlar ve çoklu sınama ele alınmış mı?"
+  },
+  {
+    "no": 22,
+    "baslik": "Geleceğe ait bilgiyi ayırmak",
+    "ilke": "Bir tahminin sınanması için geçmişteki bir tarihe dönüp o gün mevcut olan bilgileri yeniden kurmak gerekir. Sonradan tamamlanan kayıtlar, düzeltilen sınıflandırmalar ve gelecek ayları içeren bir ortalama geriye dönük ölçümü yapay biçimde iyileştirebilir.",
+    "uygulama": "Eğitim paketinde 2024 doğrulama, 2025 son test başlangıcıdır. Önce basit bir geçmiş değer tahmini seçin. Daha karmaşık bir modelin aynı aylar ve aynı ölçüde ne kadar fark yarattığını kaydedin. Son test verisine bakarak ayarlama yaparsanız artık yeni ve bağımsız bir değerlendirme dönemine ihtiyaç duyarsınız.",
+    "olcut": "Veri kesiti ile tahmin tarihi uyumlu mu? Karşılaştırılan modeller aynı ay ve hata ölçüsünü kullanıyor mu?"
+  },
+  {
+    "no": 23,
+    "baslik": "Sınırı genişlettiğimizde",
+    "ilke": "16. bölümdeki −28 farkı, müdahale ve kontrol alanlarının sınırları içinde hesaplandı. Komşu tampon bölgede sayı 60’tan 90’a çıkarken karşılaştırma tamponunda 50’den 40’a indi. Bu ikinci fark 30 − (−10) = 40 kayıttır. İki alan birlikte değerlendirildiğinde −28 + 40 = 12 elde edilir.",
+    "uygulama": "Dar ve geniş kapsamlı ölçüler farklı soruları yanıtlar. Birincil kontrol K ile birleşik farkın standart hatası yaklaşık 25,53 olduğu için yalnız farkın işaretine bakarak güçlü bir hüküm kurmak uygun değildir. Ortak eğilim, taşma, kayıt değişikliği ve bağımsızlık varsayımlarını ayrı ayrı değerlendirin.",
+    "olcut": "K ile −28 ve tampon dahil +12, K2 ile 0 ve tampon dahil +40 elde edildi mi? Önceki eğilimler, kontrol seçimi ve olası taşma birlikte tartışıldı mı?"
+  },
+  {
+    "no": 24,
+    "baslik": "Araştırmanın teslimi",
+    "ilke": "Bir çalışma teslim edildiğinde okuyucu en az üç şeyi bulabilmelidir. Neyin ölçüldüğünü, hangi kayıtların ölçüme girdiğini ve hangi yeni bilginin yorumu değiştireceğini. Son projede ilk sayfayı bu üç soruya ayırın. Dosya listesi ve parametreler teknik ekte yer alabilir.",
+    "uygulama": "Bir akranınıza yalnız teslim paketini verin. Sayımları aynı yöntemle yeniden üretmesini, ardından en güçlü rakip açıklamayı kurmasını isteyin. Sonuçlar uyuşmadığında önce veri sürümünü ve gözlem birimini karşılaştırın. Farkın kaynağını saklamadan değişiklik günlüğüne ekleyin. Son sürümde hangi soruların hâlâ açık kaldığını belirtin.",
+    "olcut": "Mevcut kanalda her yıl 144 kayıt var. 2025’te yeni kanal 72 kayıt ekliyor. Öğrenci 504 kayıt ile 501 geçerli konumu ayırdı mı? Akran sayımı yeniden üretebiliyor ve başka bir açıklama önerebiliyor mu?"
+  }
+]

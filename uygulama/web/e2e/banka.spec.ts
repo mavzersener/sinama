@@ -1,0 +1,26 @@
+import {test,expect} from "@playwright/test"
+
+test("Veri bankası · aktarım, tarih, grafik, seçim ve tekrar açma",async({page})=>{
+  await page.goto("/#/kitap")
+  await page.getByRole("link",{name:/Veri bankam/}).click()
+  const dosya=page.locator(".bk-yukle input")
+  const rows=["tarih;il;adet","01.06.2023;İzmir;35","01.06.2024;İzmir;56","01.06.2023;Bursa;30","01.06.2024;Bursa;15"]
+  await dosya.setInputFiles({name:"ornek.csv",mimeType:"text/csv",buffer:Buffer.from(rows.join("\n"))})
+  await expect(page.locator(".bk-sayilar")).toContainText("+6")
+  await page.getByRole("button",{name:"Taktik",exact:true}).click()
+  await page.locator(".bk-grid").filter({hasText:"İzmir"}).click()
+  await page.getByRole("button",{name:"İleri",exact:true}).click()
+  await expect(page.locator(".bk-not")).toContainText("İzmir")
+  await expect(page.locator(".bk-grid[aria-pressed=true]")).toContainText("1,6")
+  await page.reload()
+  await expect(page.locator(".bk-not")).toContainText("Tümü")
+  await page.getByLabel("Önceki ay").selectOption("2024-06")
+  await expect(page.getByText(/İlk tarih ikinci/)).toBeVisible()
+  await expect(page.locator(".bk-not")).toHaveCount(0)
+  await page.getByLabel("Önceki ay").selectOption("2023-06")
+  await page.setViewportSize({width:375,height:812})
+  await expect(page.locator(".bk-not")).toBeVisible()
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
+  await page.getByRole("link",{name:"Eğitim örneğine dön"}).click()
+  await expect(page.locator(".ozet-grafik")).toBeVisible()
+})

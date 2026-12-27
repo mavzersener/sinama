@@ -13,6 +13,14 @@ from sinama import hipotez as hp, regresyon as rg, istatistik, veri
 
 
 class TestDagilimAltyapisi(unittest.TestCase):
+    def test_buyuk_binom(self):
+        self.assertEqual(hp.binomial_test(2050, 4000, .5)["p"], .11750)
+        self.assertEqual(hp.binomial_test(460, 2000, .22)["p"], .28036)
+        self.assertEqual(hp.binomial_test(2000, 4000, .5)["p"], 1)
+        for p in (0, 1):
+            self.assertEqual(hp.binomial_test(p * 4000, 4000, p)["p"], 1)
+            self.assertEqual(hp.binomial_test(3, 4000, p)["p"], 0)
+
     def test_t_cdf(self):
         # t=2.0, df=10 → iki yönlü p = 0.0734
         p = min(1, 2 * (1 - hp.t_cdf(2.0, 10)))

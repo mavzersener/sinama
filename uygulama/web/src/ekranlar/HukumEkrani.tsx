@@ -76,6 +76,7 @@ export default function HukumEkrani({ id, dilModeli }: { id: string; dilModeli: 
 
       <div className="flex flex-wrap items-center gap-4 rounded-lg border border-slate-800 bg-slate-900/60 p-4">
         <KategoriRozeti kategori={h.kategori} buyuk />
+        <code className="text-xs text-slate-400" data-sinama-surumu>{h.sinama_surumu}</code>
         <span className="inline-flex items-center gap-1 rounded border border-amber-500/50 px-2 py-1 text-xs font-semibold text-amber-200" data-taslak>
           <Stamp className="size-3" /> {t("hukum.taslak")}
         </span>
@@ -193,12 +194,16 @@ export default function HukumEkrani({ id, dilModeli }: { id: string; dilModeli: 
       )}
 
       <Bolum baslik={t("hukum.sonuc_baslik")}>
-        {onay ? (
+        {durum?.faz === "VERI" ? (
+          <p role="status" className="text-sm text-amber-300" data-kapi-red>
+            {t("hukum.veriReddi")}
+          </p>
+        ) : onay ? (
           <p className="inline-flex items-center gap-2 text-sm text-emerald-300" data-onay>
             <CheckCircle2 className="size-4" /> {t("hukum.onaylandi", { kisi: onay.onaylayan })} ·{" "}
             {durum?.sonuc && t(`sonuc_turu.${durum.sonuc.tur}`)}
           </p>
-        ) : (
+        ) : durum?.faz === "ANALIZ" && (
           <div className="grid gap-3 md:grid-cols-3">
             <Etiketli etiket={t("hukum.sonuc_turu")}>
               <select className={GIRDI} value={sonucTuru} onChange={(e) => setSonucTuru(e.target.value)}>

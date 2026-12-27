@@ -138,6 +138,21 @@ const KAYNAK_ACIKLAMA: Record<SonucKaynagi, string> = {
   onizleme: 'Önizleme: tarayıcı motorunda hesaplandı — kanıt değildir. Kanıt yalnız sunucuda üretilir (Suç Analizi düğümleri, kanıt paketi).',
 };
 
+function DagilimGorseli({data}:{data:unknown}){
+  const r=(data as {sonuc?:{n:number;iqr?:{q1:number;q3:number;iqr:number}}})?.sonuc
+  if(!r?.iqr)return null
+  const {q1,q3,iqr}=r.iqr
+  if(![q1,q3,iqr,r.n].every(Number.isFinite)||q1<0)return null
+  const f=(n:number)=>n.toLocaleString('tr-TR',{maximumFractionDigits:3})
+  return <div data-testid="dagilim-gorseli" style={{padding:'0 14px 10px',fontSize:12,color:'#c4d5ed'}}>
+    {([['Alt çeyrek',q1],['Üst çeyrek',q3]] as const).map(([ad,n])=>
+      <div key={ad} style={{display:'grid',alignItems:'center',gridTemplateColumns:'90px 1fr 75px',gap:10,marginBottom:4}}>
+        {ad}<div style={{background:'#273951',borderRadius:5}}><div style={{height:8,borderRadius:5,background:ad==='Alt çeyrek'?'#91a9ef':'#5eead4',width:100*n/(q3||1)+'%'}}/></div>{f(n)}
+      </div>)}
+    {r.n} gözlem · Çeyrekler arası açıklık {f(iqr)}{r.n<5?' · Az gözlemle eğilim çıkarılamaz.':''}
+  </div>
+}
+
 function ResultCard({ node }: { node: { data: ResultNodeData; id: string } }) {
   const [expanded, setExpanded] = useState(false);
   const result = node.data.result;
@@ -183,6 +198,7 @@ function ResultCard({ node }: { node: { data: ResultNodeData; id: string } }) {
         <ChevronDown size={14} className={`text-slate-500 transition-transform ${expanded ? 'rotate-180' : ''}`} />
       </button>
 
+      {!isError && node.data.type==='suc_dagilim_olculeri' && <DagilimGorseli data={result.data}/>}
       {expanded && (
         <div className="px-3 pb-3 border-t border-slate-700/50">
           {!isError && kaynak === 'onizleme' && (

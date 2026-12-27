@@ -7,6 +7,22 @@ import { makeResult, makeError, type ExecutionResult } from '../sonuc';
 // ---- Source Nodes (Demo Mode: generate sample data when no file uploaded) ----
 
 export async function execCsvSource(nodeId: string, config: Record<string, unknown>, sinyal?: AbortSignal): Promise<ExecutionResult> {
+  const banka = config._banka as {k:string;n:string;a:string;b:string}|undefined
+  if(banka){
+    const headers={'X-Sinama':'banka'}
+    const liste=await fetch('/api/banka',{headers,signal:sinyal})
+    if(!liste.ok)return makeError(nodeId,'csv_source','Veri bankası açılamadı.')
+    const kaynaklar=await liste.json() as {id:string}[]
+    const es=kaynaklar.filter(v=>v.id.slice(0,12)===banka.k)
+    if(es.length!==1)return makeError(nodeId,'csv_source','Kaynak eksik veya belirsiz.')
+    const q=new URLSearchParams({kimlik:es[0].id,sayfa:banka.n,ilk:banka.a,son:banka.b})
+    const r=await fetch('/api/banka/sonuc?'+q,{headers,signal:sinyal})
+    if(!r.ok)return makeError(nodeId,'csv_source','Seçili dönemler yüklenemedi.')
+    const veri=await r.json() as {seri:[string,number][]}
+    const rows=veri.seri.filter(([t])=>t>=banka.a&&t<=banka.b).map(([donem,sayi])=>({donem,sayi}))
+    const columns=['donem','sayi']
+    return makeResult(nodeId,'csv_source',{rows,columns,filename:config.filename,_demoMode:false},rows.length,columns,rows.slice(0,10))
+  }
   // Yüklenen dosya: düğüm yalnız kaynağı taşır, tablo veri deposunda (TAMAMI).
   // Depoda yoksa (sayfa yenilendi) sunucudaki kopya aynı ayrıştırıcıyla okunur.
   const kaynak = config._veriKaynagi as VeriKaynagi | undefined;

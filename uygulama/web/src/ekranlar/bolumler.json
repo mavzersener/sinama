@@ -1,0 +1,314 @@
+[
+  {
+    "no": 1,
+    "ad": "Suç analizine giriş",
+    "kod": "s1",
+    "gorev": "Bir kayıt artışını gözlem, yorum ve karar olarak üç ayrı cümlede yaz.",
+    "soru": "Hangisi doğrudan gözlemdir?",
+    "secenek": [
+      "Kayıt sayısı yükseldi.",
+      "Suç işleme eğilimi güçlendi."
+    ],
+    "dogru": 0,
+    "aciklama": "Kayıt sayısı ölçülebilir. Davranış değişikliği iddiası ek kanıt gerektirir."
+  },
+  {
+    "no": 2,
+    "ad": "Suç verisini doğru okumak",
+    "kod": "s2",
+    "gorev": "Olay ve eşya satırları karıştığında sayım birimini tanımla.",
+    "soru": "Aynı olay numaralı üç eşya satırı kaç ayrı olayı temsil eder?",
+    "secenek": [
+      "Bir",
+      "Üç"
+    ],
+    "dogru": 0,
+    "aciklama": "Benzersiz olay numarasını say. Eşya adedi ayrı bir göstergedir."
+  },
+  {
+    "no": 3,
+    "ad": "Sayılar, oranlar ve karşılaştırmalar",
+    "kod": "s3",
+    "gorev": "Güneydere tablosunda önceki dönemi payda olarak kullan.",
+    "soru": "Değişim yüzdesinin paydası hangisidir?",
+    "secenek": [
+      "Önceki dönem",
+      "Son dönem"
+    ],
+    "dogru": 0,
+    "aciklama": "Başlangıç düzeyini değiştirmek, cevaplanan soruyu da değiştirir."
+  },
+  {
+    "no": 4,
+    "ad": "Grafiklerle suç analizi",
+    "kod": "s3",
+    "gorev": "Yedi günlük sayımları takvim sırasıyla, sıfırdan başlayan çubuklarla göster. Son günün yüksek değerine iki olası açıklama yaz.",
+    "soru": "Çubuk uzunlukları sayıları temsil ediyorsa eksen nereden başlamalı?",
+    "secenek": [
+      "En küçük gözlemden",
+      "Sıfırdan"
+    ],
+    "dogru": 1,
+    "aciklama": "Kesik başlangıç küçük farkları büyük gösterebilir."
+  },
+  {
+    "no": 5,
+    "ad": "Temel zaman ve harita analizleri",
+    "kod": "s6",
+    "gorev": "Mart ayı sayımlarını üç yıl için karşılaştır. Olay yeri ile başvuru yerini ayır ve harita için gereken ek alanı yaz.",
+    "soru": "Olayların dağılımı için hangi konumu kullanırsın?",
+    "secenek": [
+      "Kayıt bürosu",
+      "Olay yeri"
+    ],
+    "dogru": 1,
+    "aciklama": "Büro adresleri hizmet noktalarını gösterir. Eksik olay konumlarını ayrıca bildir."
+  },
+  {
+    "no": 6,
+    "ad": "Yönetici raporu",
+    "kod": "s12",
+    "gorev": "Bir bulguyu, bir sınırlılığı ve bir izleme önerisini üç cümleye sığdır.",
+    "soru": "Kayıt eksikliği karar açısından önemliyse nerede belirtilmeli?",
+    "secenek": [
+      "Bulgunun yanında",
+      "Yalnız teknik ekte"
+    ],
+    "dogru": 0,
+    "aciklama": "Kararı değiştirebilecek sınırlama özetin içinde görünmelidir."
+  },
+  {
+    "no": 7,
+    "ad": "Taktik analizin bilimsel temelleri",
+    "kod": "t1",
+    "gorev": "Bir olay grubunu incelerken ilk açıklamana rakip bir açıklama kur.",
+    "soru": "Hangisi sınanabilir bir açıklamadır?",
+    "secenek": [
+      "Bölgede işler kötüleşti.",
+      "Bildirim kanalı değişince kayıt arttı."
+    ],
+    "dogru": 1,
+    "aciklama": "İlk iddia kanal ve zaman bilgisiyle karşılaştırılabilir. İkinci iddiada ölçü belirsizdir."
+  },
+  {
+    "no": 8,
+    "ad": "Analize hazır veri oluşturma",
+    "kod": "t2",
+    "gorev": "Tam tekrar payını kontrol et. Bir olay birden fazla eşya satırına bağlandığında farklı olay sayısını nasıl doğrulayacağını yaz.",
+    "soru": "Birleştirme sonrası satır sayısının artması tek başına hata mıdır?",
+    "secenek": [
+      "Evet",
+      "Hayır"
+    ],
+    "dogru": 1,
+    "aciklama": "Bire çok ilişkiler satırları artırır. Benzersiz anahtarları ve beklenen ilişkiyi kontrol et."
+  },
+  {
+    "no": 9,
+    "ad": "Örüntü ve seri adayları",
+    "kod": "t3",
+    "gorev": "Bir aday listesi oluştur ve dışarıda bıraktığın olayların gerekçesini kaydet.",
+    "soru": "Benzer görünen olaylar neyi destekler?",
+    "secenek": [
+      "İncelenecek bir örüntü hipotezini",
+      "Kesin ortak fail sonucunu"
+    ],
+    "dogru": 0,
+    "aciklama": "Ortak özellikler başka nedenlerle de ortaya çıkabilir. Bağımsız doğrulama gerekir."
+  },
+  {
+    "no": 10,
+    "ad": "Olay, hedef, zaman ve mekân",
+    "kod": "t4",
+    "gorev": "Dört Mayıs kaydı arasındaki üç takvim farkını hesapla. Ortalama ile ortancayı karşılaştır ve saat belirsizliğini açıkla.",
+    "soru": "Kesin saati bilinmeyen olay nasıl kodlanmalı?",
+    "secenek": [
+      "Bulunduğu saatle",
+      "Bilinen zaman aralığıyla"
+    ],
+    "dogru": 1,
+    "aciklama": "Bulunma anını olay anı kabul etmek yapay bir saat yoğunluğu yaratabilir."
+  },
+  {
+    "no": 11,
+    "ad": "İşleniş biçimi ve ilişkilendirme",
+    "kod": "t5",
+    "gorev": "İki olayın ortak özelliklerini ve karşılaştırılabilir bilgi kapsamını birlikte yaz.",
+    "soru": "Eksik özellik nasıl işlenmeli?",
+    "secenek": [
+      "Kesin uyumsuzluk olarak",
+      "Bilinmiyor olarak"
+    ],
+    "dogru": 1,
+    "aciklama": "Eksik bilgi bir farklılık kanıtı değildir. Benzerlik ölçüsünün yanında kapsamı bildir."
+  },
+  {
+    "no": 12,
+    "ad": "Tekrar mağduriyet ve yakın tekrar",
+    "kod": "s8",
+    "gorev": "Aynı hedefte tekrar ile yakın çevredeki ayrı olayları ayır.",
+    "soru": "Takip süresi kısalan hedeflerde ne olur?",
+    "secenek": [
+      "Tekrarı gözleme fırsatı azalır.",
+      "Tekrar saptamak kolaylaşır."
+    ],
+    "dogru": 0,
+    "aciklama": "Gözlem sonuna yakın hedeflerin takip süresini eşitle veya sınırı açıkça raporla."
+  },
+  {
+    "no": 13,
+    "ad": "Zamansal analiz ve taktik öngörü",
+    "kod": "s5",
+    "gorev": "Güneydere dönem farklarını karşılaştır. Uzun dönem eğilimi için hangi ek kayıtların gerektiğini yaz.",
+    "soru": "İki toplamdan yıllık mevsimsellik öğrenilebilir mi?",
+    "secenek": [
+      "Hayır",
+      "Evet"
+    ],
+    "dogru": 0,
+    "aciklama": "Yıllık bir desen için birden fazla çevrimi ve benzer gözlem koşullarını incelemek gerekir."
+  },
+  {
+    "no": 14,
+    "ad": "Mekânsal analiz ve sıcak noktalar",
+    "kod": "s7",
+    "gorev": "Aynı kayıtların iki farklı hücre boyutunda dağılımını karşılaştır.",
+    "soru": "Haritanın en koyu bölgesi tek başına istatistiksel kanıt mı?",
+    "secenek": [
+      "Evet",
+      "Hayır"
+    ],
+    "dogru": 1,
+    "aciklama": "Sınıf sınırları, alan ve payda görseli etkiler. İstatistiksel iddia uygun bir karşılaştırma modeli gerektirir."
+  },
+  {
+    "no": 15,
+    "ad": "Taktik analiz ürünleri",
+    "kod": "s12",
+    "gorev": "Aynı bulguyu kısa bülten ve yöntem eki olarak iki farklı uzunlukta sun.",
+    "soru": "Her iki üründe hangi bilgi korunmalı?",
+    "secenek": [
+      "Tüm ham kayıtlar",
+      "Kapsam ve belirsizlik"
+    ],
+    "dogru": 1,
+    "aciklama": "Özet kısalabilir. Bulguyu yorumlamak için gereken koşullar korunmalıdır."
+  },
+  {
+    "no": 16,
+    "ad": "Müdahale sonrası değerlendirme",
+    "kod": "s11",
+    "gorev": "Müdahale ve karşılaştırma bölgesinin dönem farklarını ayrı hesapla.",
+    "soru": "Müdahaleden sonra görülen düşüş tek başına etkiyi kanıtlar mı?",
+    "secenek": [
+      "Hayır",
+      "Evet"
+    ],
+    "dogru": 0,
+    "aciklama": "Eşzamanlı değişimler ve önceki eğilimler sonucu açıklayabilir."
+  },
+  {
+    "no": 17,
+    "ad": "Araştırma tasarımı ve hipotez",
+    "kod": "s4",
+    "gorev": "Birincil ölçüyü, analiz birimini ve kararı değiştirecek kanıtı önceden yaz.",
+    "soru": "Birincil sonucu ne zaman seçmek gerekir?",
+    "secenek": [
+      "Sonuçlara bakmadan önce",
+      "En düşük p değerini gördükten sonra"
+    ],
+    "dogru": 0,
+    "aciklama": "Sonuçları gördükten sonra seçilen analiz keşifsel olarak belirtilmelidir."
+  },
+  {
+    "no": 18,
+    "ad": "İstatistiksel belirsizlik",
+    "kod": "s4",
+    "gorev": "Güneydere hız oranını ve güven aralığını birlikte raporla.",
+    "soru": "Hız oranı için eşitlik değeri nedir?",
+    "secenek": [
+      "1",
+      "0"
+    ],
+    "dogru": 0,
+    "aciklama": "Eşit ve pozitif iki hızın birbirine oranı birdir. Fark ölçeğinde eşitlik sıfırdır."
+  },
+  {
+    "no": 19,
+    "ad": "Regresyon ve açıklayıcı modeller",
+    "kod": "s9",
+    "gorev": "Hedefi ve maruz kalma ölçüsünü tanımla. Pearson katsayısını koşullu çarpanla karşılaştır. İlk alanın artığını yorumla.",
+    "soru": "Farklı gözlem süreleri varsa neyi dikkate almalısın?",
+    "secenek": [
+      "Maruz kalma süresini",
+      "Yalnız ham sayıları"
+    ],
+    "dogru": 0,
+    "aciklama": "Eşit hızlarda daha uzun gözlem daha çok olay üretebilir. Modelde süreyi hesaba kat."
+  },
+  {
+    "no": 20,
+    "ad": "İleri zaman serileri",
+    "kod": "s5",
+    "gorev": "Bir zaman serisinde trend, mevsimsellik ve kayıt kesintisini ayırt et.",
+    "soru": "Hareketli ortalamaların örtüşmesi ne yaratabilir?",
+    "secenek": [
+      "Ardışık değerler arasında bağımlılık",
+      "Bağımsız gözlemler"
+    ],
+    "dogru": 0,
+    "aciklama": "Pencereler veri paylaştığından yumuşatılmış noktaları bağımsız örnekler gibi kullanma."
+  },
+  {
+    "no": 21,
+    "ad": "Mekânsal istatistik",
+    "kod": "s7",
+    "gorev": "İki komşuluk tanımıyla sonuçların kararlılığını karşılaştır.",
+    "soru": "Komşuluk tanımını değiştirmek sonucu etkileyebilir mi?",
+    "secenek": [
+      "Evet",
+      "Hayır"
+    ],
+    "dogru": 0,
+    "aciklama": "Ağırlık matrisi hangi birimlerin birlikte değerlendirildiğini belirler."
+  },
+  {
+    "no": 22,
+    "ad": "Tahmin ve model doğrulama",
+    "kod": "s10",
+    "gorev": "Eğitim ve son test dönemlerini zaman sırasıyla ayır. Basit bir tahminle karşılaştır.",
+    "soru": "Dürüst bir son test hangi kayıtlarla yapılır?",
+    "secenek": [
+      "Model seçerken kullanılanlarla",
+      "Daha sonraki ayrılmış dönemle"
+    ],
+    "dogru": 1,
+    "aciklama": "Model seçimine katılan kayıtlar bağımsız bir son sınama sağlamaz."
+  },
+  {
+    "no": 23,
+    "ad": "Nedensel çıkarım ve müdahale",
+    "kod": "s11",
+    "gorev": "Önceki eğilimleri incele. K ve K2 için farkların farkını tampon hariç ve dahil raporla. Kontrol tercihini gerekçelendir.",
+    "soru": "Hangi varsayım kritik önem taşır?",
+    "secenek": [
+      "Bölgelerin toplam nüfusunun eşitliği",
+      "Müdahale olmasa eğilimlerin paralel seyretmesi"
+    ],
+    "dogru": 1,
+    "aciklama": "Benzer geçmiş eğilimler varsayımı destekleyebilir, ancak gelecekte ne olacağını kanıtlamaz."
+  },
+  {
+    "no": 24,
+    "ad": "Bütünleşik araştırma projesi",
+    "kod": "s12",
+    "gorev": "Kanalları ayrı karşılaştır. Konum dışlamalarını belirt. Soru, veri sözlüğü, yöntem, bulgular, belirsizlik ve yeniden üretim adımlarını tek raporda teslim et.",
+    "soru": "Başka bir analist hangi paketle çalışmayı tekrarlayabilir?",
+    "secenek": [
+      "Yalnız sonuç grafiğiyle",
+      "Sürümlü veri, yöntem ve parametrelerle"
+    ],
+    "dogru": 1,
+    "aciklama": "Aynı ölçüyü aynı girdilerden üretmek için dönüşümlerin ve dışlamaların da belgelenmesi gerekir."
+  }
+]

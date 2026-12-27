@@ -1,0 +1,22 @@
+import {test,expect} from "@playwright/test"
+
+test("Bölüm 23 · kontrol değişince grafik ve tampon tablosu birlikte değişir",async({page})=>{
+  await page.setViewportSize({width:375,height:812})
+  await page.goto("/#/kitap?bolum=23")
+  await page.getByRole("button",{name:"Tampon alanı hesaba kat"}).click()
+  const g=page.getByRole("figure",{name:"Müdahale öncesi ve sonrası eğilimler"})
+  const t=page.getByRole("table")
+  await expect(g).toContainText("Farkların farkı -28")
+  await expect(g).toContainText("M alanında 7, K alanında 9 kayıt")
+  await g.getByLabel("Ayı incele").selectOption({label:"2024-12"})
+  await expect(g).toContainText("M alanında 9, K alanında 9 kayıt")
+  await g.getByText("Duyarlılık kontrolü K2").click()
+  await expect(g).toContainText("Farkların farkı 0")
+  await expect(t).toContainText("unite11_B.json")
+  await expect(t.getByRole("row",{name:/Birleşik fark/})).toContainText("40")
+  await g.getByLabel("Ayı incele").selectOption({label:"2025-12"})
+  await expect(g).toContainText("M alanında 5, K2 alanında 5 kayıt")
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
+  await g.getByText("Birincil kontrol K").click()
+  await expect(t.getByRole("row",{name:/Birleşik fark/})).toContainText("12")
+})

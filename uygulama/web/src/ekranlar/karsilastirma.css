@@ -1,0 +1,19 @@
+.egitim .karsilastirma{margin:20px 0;padding:16px 10px;background:#0b1629;border:1px solid #30435e;border-radius:14px;break-inside:avoid}
+.egitim .karsilastirma h3{margin-top:6px}
+.egitim .karsilastirma small{color:#83dfd4;letter-spacing:.05em}
+.egitim .karsilastirma button,.karsilastirma .katki-bas,.karsilastirma .oran-bas{display:grid;grid-template-columns:5em minmax(0,1fr) 3em;gap:8px;align-items:center;width:100%;padding:5px 8px;font-size:.82rem;text-align:left}
+.egitim .karsilastirma button{min-height:46px;background:transparent;color:#eef5ff;margin:2px 0;border:1px solid transparent}
+.egitim .karsilastirma button:hover{background:#192940}
+.egitim .karsilastirma button[aria-pressed=true]{border-color:#579f9c;background:#143438;color:white}
+.karsilastirma .katki-bas,.karsilastirma .oran-bas{color:#a6bbd3}
+.karsilastirma .katki-bas span:nth-child(2){text-align:center}
+.karsilastirma button b,.karsilastirma div>span:last-child{text-align:right}
+.karsilastirma .iz{position:relative;display:block;height:34px;background:#1a2b42;border-radius:4px}
+.karsilastirma .iz i{position:absolute;display:block}
+.karsilastirma .referans{height:100%;border-left:1px dashed #b5c5dc}
+.karsilastirma .pay{top:4px;height:10px;border-radius:2px;min-width:2px}
+.karsilastirma .iz span{display:block;text-align:center;margin-top:14px;font-size:.76rem}
+.karsilastirma .aralik{top:11px;height:12px;border-inline:2px solid #71e5d9;background:linear-gradient(transparent 40%,#71e5d9 40% 60%,transparent 60%)}
+.karsilastirma .nokta{top:17px;width:11px;height:11px;border-radius:50%;background:#ffca80;transform:translate(-50%,-50%);outline:2px solid #122238}
+.karsilastirma figcaption{margin-top:14px;color:#c7d9eb;font-size:.9rem}
+@media print{.egitim .karsilastirma,.egitim .karsilastirma *{print-color-adjust:exact}.egitim .karsilastirma,.egitim .karsilastirma button,.egitim .karsilastirma .iz{background:white!important;color:black!important}.egitim .karsilastirma figcaption{color:black}}

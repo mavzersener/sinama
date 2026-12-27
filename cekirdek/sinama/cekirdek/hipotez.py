@@ -231,12 +231,21 @@ def iki_oran_testi(x1, n1, x2, n2):
 
 def binomial_test(x, n, p0):
     """Binomial exact test (Ch 6): gözlenen sayım p0 ile uyumlu mu?"""
-    def pmf(k):
-        """Binom olasılık kütle fonksiyonu C(n,k)·p^k·(1-p)^(n-k) (iç yardımcı).
-        """
-        return math.comb(n, k) * p0 ** k * (1 - p0) ** (n - k)
-    p_obs = pmf(x)
-    p_degeri = sum(pmf(k) for k in range(n + 1) if pmf(k) <= p_obs + 1e-12)
+    if p0 in (0, 1):
+        p_degeri = float(x == n * p0)
+    else:
+        # Kombinasyon katsayısı büyük örneklerde kayan nokta sınırını aşar.
+        sabit = math.lgamma(n + 1)
+        basari, diger = math.log(p0), math.log1p(-p0)
+
+        def log_kutle(k):
+            """Binom dağılımında k başarının log olasılığını verir."""
+            return (sabit - math.lgamma(k + 1) - math.lgamma(n - k + 1)
+                    + k * basari + (n - k) * diger)
+
+        esik = log_kutle(x) + 1e-7
+        kutleler = map(log_kutle, range(n + 1))
+        p_degeri = math.fsum(math.exp(v) for v in kutleler if v <= esik)
     return {"x": x, "n": n, "p0": p0, "p": round(min(1.0, p_degeri), 5)}
 
 

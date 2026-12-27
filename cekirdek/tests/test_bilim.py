@@ -411,6 +411,54 @@ class TestEtki(unittest.TestCase):
         self.assertEqual((h["kategori"], h["birincil_ongoru"]), ("DESTEKLENDİ", "tutuldu"), h["kurallar"])
         self.assertEqual([x["arac"] for x in s["sinamalar"]],
                          ["etki_oran_orani", "ortalamaya_donus", "yer_degistirme"])
+        d = dongu.yukle(s["oturum_id"], self.gecici)
+        protokol = json.loads(d.manifesto["kilit"]["hipotez"])
+        self.assertEqual(protokol["surumler"]["sinama"], sinamalar.ETKI_SURUMU)
+        plan = calisma.sinama_plani(d)
+        self.assertEqual(plan["sinama_surumu"], sinamalar.ETKI_SURUMU)
+        kayma = next(x for x in plan["rakipler"] if x["kod"] == "R-YER-DEGISTIRME")
+        self.assertEqual(kayma["dislama_kosullari"], protokol["yer_degistirme"])
+        self.assertEqual(protokol["yer_degistirme"]["tampon_ga_ust_siniri"], 2.0)
+        self.assertEqual(h["sinama_surumu"], sinamalar.ETKI_SURUMU)
+
+    def test_net_dusus_yoksa_tam_kayma_dislanmaz(self):
+        # Geniş tamponun küçük göreli artışı, müdahaledeki düşüşe yakın bir sayıya karşılık gelir.
+        veri = bolgesel({"M": seviye(40, 26), "K": seviye(40, 40), "T": seviye(200, 213)})
+        _, rakipler, _ = sinamalar.etki({}, veri, None, None, "bolge", "M", "2025-01-01", "K", "T")
+        r = next(x for x in rakipler if x["kod"] == "R-YER-DEGISTIRME")
+        self.assertEqual(r["durum"], "çözülmedi")
+        self.assertGreater(r["olcum"]["net_z"], r["olcum"]["net_z_esigi"])
+        self.assertLess(r["olcum"]["ga_ust"], r["olcum"]["tampon_siniri"])
+
+    def test_eski_kanit_yeni_surum_etiketi_almaz(self):
+        d = calisma.baslat("ETKI", "kesifsel", **self.TAM)
+        d.manifesto["bilimsel"]["kanit"] = {"birincil": {"durum": "sınanamadı"},
+                                           "rakipler": [], "saglamlik": [], "sinamalar": []}
+        h = calisma.hukum_uret(d, self.gecici)["hukum"]
+        self.assertEqual(h["sinama_surumu"], "sinama-v1.3")
+        self.assertEqual(calisma.hukum_uret(d, self.gecici)["hukum"], h)
+
+    def test_bolge_rolleri_ayri_olmali(self):
+        for degisiklik in ({"kontrol": "M"}, {"tampon": "M"}, {"tampon": "K"},
+                           {"tampon": " K "}, {"kontrol": "  "}, {"mudahale": " "}):
+            with self.subTest(degisiklik=degisiklik), self.assertRaises(KullanimHatasi):
+                calisma.baslat("ETKI", "kesifsel", **{**self.TAM, **degisiklik})
+
+    def test_eski_planda_cakisma_kilitten_once_reddedilir(self):
+        d = calisma.baslat("ETKI", "dogrulayici", "test", **self.TAM)
+        d.manifesto["bilimsel"]["parametreler"]["tampon"] = "K"
+        with self.assertRaises(KullanimHatasi):
+            calisma.kanit_bagla(d, {}, [], None, None)
+        self.assertEqual(d.manifesto["faz"], "PLAN")
+        self.assertFalse(d.manifesto.get("kilit"))
+
+    def test_seyrek_tampon_yer_degistirmeyi_dislamaz(self):
+        tampon = [0] * 5 + [1] + [0] * 11 + [2] + [0] * 6
+        h = self.hukum(bolgesel({"M": seviye(40, 26), "K": seviye(40, 40), "T": tampon}))["hukum"]
+        r = next(x for x in h["rakipler"] if x["kod"] == "R-YER-DEGISTIRME")
+        self.assertEqual((r["durum"], h["kategori"]), ("çözülmedi", "KIRILGAN"))
+        self.assertLess(r["olcum"]["ga_alt"], 1)
+        self.assertGreater(r["olcum"]["ga_ust"], 2)
 
     def test_yer_degistirme_rakibi_destekler(self):
         h = self.hukum(bolgesel({"M": seviye(40, 26), "K": seviye(40, 40), "T": seviye(25, 39)}))["hukum"]

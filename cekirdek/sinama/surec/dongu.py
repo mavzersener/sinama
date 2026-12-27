@@ -254,7 +254,8 @@ class AnalizDongusu:
         self._gecis_kontrol("SONUC")
         if sonuc_turu not in SONUC_TURLERI:
             raise DonguHatasi(f"sonuc_turu şunlardan biri olmalı: {SONUC_TURLERI}")
-        if not insan_onayi or not insan_onayi.get("onaylayan"):
+        ad = insan_onayi.get("onaylayan") if isinstance(insan_onayi, dict) else None
+        if not isinstance(ad, str) or not ad.strip():
             raise DonguHatasi("insan onayı zorunlu: 'onaylayan' alanı boş olamaz")
         if self.manifesto.get("mod", "resmi") == "resmi":
             yorumsuz = [g["arac"] for g in self.manifesto["gecmis"]
@@ -265,7 +266,7 @@ class AnalizDongusu:
                     "yorumsuz adımla sonuca geçilemez; gerekçesiz adımlar: "
                     + ", ".join(yorumsuz))
         self.manifesto["insan_onaylari"].append(
-            {"zaman": _simdi(), **insan_onayi})
+            {"zaman": _simdi(), **insan_onayi, "onaylayan": ad.strip()})
         self.manifesto["sonuc"] = {"tur": sonuc_turu,
                                    "bulgular": bulgular or [],
                                    "zaman": _simdi()}

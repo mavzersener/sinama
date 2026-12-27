@@ -1,0 +1,50 @@
+[
+  {
+    "no": 13,
+    "baslik": "Net artışın hangi mahallelerden geldiğini bulun",
+    "adim": "Güneydere uygulamasını açın. Taktik düzeyde Çınar ve İstasyon satırlarını izleyin. Artışlar 9 ve 5 kayıt. Yayla’da sayı değişmeyince birikimli fark 14’te kalıyor. Kıyı satırını seçip mahalle özetiyle ilçe netini karşılaştırın.",
+    "yorum": "Kıyı’daki 2 kayıtlık azalış ilçe farkını 14’ten 12’ye indiriyor. Bu hesap iki dönem arasındaki değişimi açıklar. Yıllık mevsimselliği değerlendirmek için aynı ayları birden çok yıl boyunca ve benzer kayıt koşullarında izleyin."
+  },
+  {
+    "no": 18,
+    "baslik": "Hız oranını belirsizliğiyle okuyun",
+    "adim": "Güneydere uygulamasında İleri düzeyi açın ve Tüm ilçe satırını seçin. Eşit uzunluktaki iki dönemde 62 ve 50 kaydın oranı 1,24’tür. Nokta bu tahmini, yatay çizgi güven aralığını gösterir.",
+    "yorum": "%95 güven aralığı 0,8406 ile 1,8373 arasındadır. Aralık 1’i içerdiğinden eşit hızlar da gözlemlerle uyumludur. Bu sonuç değişim olmadığını kanıtlamaz. Günlük kümelenme ve kayıt koşullarını ayrıca kontrol edin."
+  },
+  {
+    "no": 20,
+    "baslik": "Kayıt bulunmayan günü nasıl yorumlarsınız?",
+    "adim": "Son gün olarak 17 Şubat 2023’ü, dönem uzunluğu olarak 7 günü seçin. Üstte 4–10 Şubat, altta 11–17 Şubat yer alır. Günlük sayıları göster seçeneğiyle son günün karşılığını kontrol edin.",
+    "yorum": "İlk haftada 33, ikinci haftada 21 kayıt var. Aradaki 12 kayıtlık farkı yorumlamadan önce 17 Şubat’ta kayıt sisteminin çalışıp çalışmadığını araştırın. Turuncu çizgi o güne ait kayıt bulunmadığını gösterir. Gözlem takvimi olmadan o gün hiç olay yaşanmadığını söyleyemeyiz."
+  },
+  {
+    "no": 14,
+    "baslik": "Aynı noktaları farklı sınırlarda sayın",
+    "adim": "Sınırları kaydır düğmesine basın. Her iki haritada aynı 80 kayıt var. Solda 250 metrelik kareler sabit. Sağda sınırlar doğuya ve kuzeye 125 metre öteleniyor. Renk eşikleri iki haritada aynı.",
+    "yorum": "En yüksek hücre sayımı 30’dan 19’a indi. Olaylar aynı yerde kaldı. Yeni sınırlar bazı komşu noktaları ayırdı. Kenarlarda daha küçük alanlar oluştu. En koyu kareye bakarak risk sıralaması yapmayın."
+  },
+  {
+    "no": 21,
+    "baslik": "Komşuluk kuralının etkisini ölçün",
+    "adim": "B3 karesini seçin. İçindeki 30 kayıt iki ortalamaya da girmez. Solda ortak kenarı olan dört komşuda 9 kayıt var. Sağda köşeler de eklenince sekiz komşuda 24 kayıt görülüyor.",
+    "yorum": "Komşu başına ortalama 9 ÷ 4 = 2,25 iken ikinci tanımda 24 ÷ 8 = 3 olur. A1’i seçerek sınır etkisini inceleyin. Birincil kuralı hangi gerekçeyle seçeceğinizi yazın. Bu hesap tek başına istatistiksel bir küme göstermez."
+  },
+  {
+    "no": 19,
+    "baslik": "Modelin beklediği sayıyı gözlemle karşılaştırın",
+    "adim": "Korelasyonu ve sayım modelini inceleyin. Artık grafiğinde ilk alanı seçin. Sarı halka seçili alanı gösterir. Yatay eksenden beklenen sayıyı, dikey eksenden Pearson artığını okuyun.",
+    "yorum": "İlk alanda 30 kayıt gözlendi. Model 25,3 kayıt bekliyordu. Pearson artığı 0,934 olduğundan nokta sıfır çizgisinin üstünde. İkinci alanı seçin. Sapmanın yönünü ve büyüklüğünü karşılaştırın. Tek bir sapma modelin tüm alanlarda yanlı olduğunu göstermez."
+  },
+  {
+    "no": 23,
+    "baslik": "Kontrol alanını değiştirince sonuç korunuyor mu?",
+    "adim": "Tampon alanı hesaba kat düğmesine basın. Müdahale ve kontrol alanlarının 2024 eğilimlerini izleyin. Ardından K2’yi seçin ve 2025 farkını yeniden okuyun.",
+    "yorum": "Farkların farkı K ile −28, K2 ile 0 kayıt. Tampon da hesaba katıldığında sonuçlar sırasıyla +12 ve +40. Müdahale alanı aynı kaldığı hâlde karşılaştırma alanı yorumu değiştiriyor. Hangi kontrolü hangi gerekçeyle seçtiğinizi açıklayın. Bu hesap tek başına nedensel etkiyi kanıtlamaz."
+  },
+  {
+    "no": 24,
+    "baslik": "Kayıt artışını kanallara ayırın",
+    "adim": "Proje verisini denetleyin. Önce 2024 ve 2025 çubuklarının tamamını, sonra yalnız turkuaz bölümleri karşılaştırın. Harita için kaç kaydı dışarıda bıraktığınızı yazın.",
+    "yorum": "Toplam 144’ten 216’ya çıkarken mevcut kanalda sayı 144’te kaldı. Yeni kanaldaki 72 kayıt aradaki farkı karşılıyor. Bu gözlemle gerçek olay sayısının ne kadar değiştiğini belirleyemeyiz. Altı alanı doldurup raporu indirin. Başka bir analistin aynı sonucu üretebilmesi için kanal ve konum kurallarınızı belirtin."
+  }
+]

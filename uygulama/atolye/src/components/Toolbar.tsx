@@ -298,7 +298,7 @@ export default function Toolbar() {
 
   return (
     <div className="relative">
-      <div className="flex items-center gap-1 px-3 py-2 bg-slate-900 border-b border-slate-800">
+      <div className="flex flex-wrap items-center gap-1 px-3 py-2 bg-slate-900 border-b border-slate-800">
         {/* Run button */}
         <button
           onClick={isRunning ? handleStop : handleRun}

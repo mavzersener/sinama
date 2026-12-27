@@ -84,8 +84,8 @@ class TestK11_PII_Yok(unittest.TestCase):
         d = _resmi_dongu()
         d.analiz_kaydet("frekans", {"tur": "hırsızlık"}, GEREKCE)
         dongu.kaydet(d, tmp)
-        ham = open(kanit._akis_yolu(tmp, d.manifesto["oturum_id"]),
-                   encoding="utf-8").read()
+        with open(kanit._akis_yolu(tmp, d.manifesto["oturum_id"]), encoding="utf-8") as f:
+            ham = f.read()
         for o in kanit.oku(tmp, d.manifesto["oturum_id"]):
             self.assertIn("zaman", o)
             self.assertIn("olay", o)
@@ -175,11 +175,13 @@ class TestK15_HashZinciri(unittest.TestCase):
             kanit.olay_yaz(self.tmp, "ot2", {"olay": f"adim{i}",
                                              "faz": "ANALIZ", "ozet": "x"})
         yol = kanit._akis_yolu(self.tmp, "ot2")
-        satirlar = open(yol, encoding="utf-8").read().splitlines()
+        with open(yol, encoding="utf-8") as f:
+            satirlar = f.read().splitlines()
         bozuk = _j.loads(satirlar[1])
         bozuk["ozet"] = "DEĞİŞTİRİLDİ"
         satirlar[1] = _j.dumps(bozuk, ensure_ascii=False)
-        open(yol, "w", encoding="utf-8").write("\n".join(satirlar) + "\n")
+        with open(yol, "w", encoding="utf-8") as f:
+            f.write("\n".join(satirlar) + "\n")
         d = kanit.dogrula(self.tmp, "ot2")
         self.assertFalse(d["saglam"])
         self.assertEqual(d["bozuk_adim"], 2)  # 1'in değişimi 2'de saptanır
